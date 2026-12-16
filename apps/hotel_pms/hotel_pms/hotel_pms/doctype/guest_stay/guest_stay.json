@@ -1,0 +1,107 @@
+{
+  "actions": [],
+  "autoname": "format:STAY-{YYYY}-{#####}",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "reservation",
+    "guest",
+    "room",
+    "status",
+    "actual_check_in",
+    "actual_check_out",
+    "consent_given",
+    "registration_data",
+    "signature"
+  ],
+  "fields": [
+    {
+      "fieldname": "reservation",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Reservation",
+      "options": "Reservation",
+      "reqd": 1
+    },
+    {
+      "fieldname": "guest",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Guest",
+      "options": "Customer",
+      "reqd": 1
+    },
+    {
+      "fieldname": "room",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Room",
+      "options": "Room",
+      "reqd": 1
+    },
+    {
+      "default": "In House",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "In House\nChecked Out",
+      "reqd": 1
+    },
+    {
+      "fieldname": "actual_check_in",
+      "fieldtype": "Datetime",
+      "label": "Actual Check-in"
+    },
+    {
+      "fieldname": "actual_check_out",
+      "fieldtype": "Datetime",
+      "label": "Actual Check-out"
+    },
+    {
+      "default": "0",
+      "fieldname": "consent_given",
+      "fieldtype": "Check",
+      "label": "Guest Consent Given",
+      "reqd": 1
+    },
+    {
+      "fieldname": "registration_data",
+      "fieldtype": "Code",
+      "label": "Registration Data",
+      "options": "JSON"
+    },
+    {
+      "fieldname": "signature",
+      "fieldtype": "Signature",
+      "label": "Guest Signature"
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Hotel PMS",
+  "name": "Guest Stay",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Hotel Manager",
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Front Desk",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

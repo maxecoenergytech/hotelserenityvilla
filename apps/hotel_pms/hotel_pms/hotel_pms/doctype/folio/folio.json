@@ -1,0 +1,153 @@
+{
+  "actions": [],
+  "autoname": "format:FOLIO-{YYYY}-{#####}",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "guest_stay",
+    "guest",
+    "room",
+    "status",
+    "total_room_charges",
+    "total_restaurant_charges",
+    "total_extra_charges",
+    "total_discounts",
+    "total_advances",
+    "total_tax",
+    "grand_total",
+    "balance_due",
+    "sales_invoice"
+  ],
+  "fields": [
+    {
+      "fieldname": "guest_stay",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Guest Stay",
+      "options": "Guest Stay",
+      "reqd": 1
+    },
+    {
+      "fieldname": "guest",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Guest",
+      "options": "Customer",
+      "reqd": 1
+    },
+    {
+      "fieldname": "room",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Room",
+      "options": "Room",
+      "reqd": 1
+    },
+    {
+      "default": "Open",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Open\nClosed",
+      "reqd": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "total_room_charges",
+      "fieldtype": "Currency",
+      "label": "Total Room Charges",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "total_restaurant_charges",
+      "fieldtype": "Currency",
+      "label": "Total Restaurant Charges",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "total_extra_charges",
+      "fieldtype": "Currency",
+      "label": "Total Extra Charges",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "total_discounts",
+      "fieldtype": "Currency",
+      "label": "Total Discounts",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "total_advances",
+      "fieldtype": "Currency",
+      "label": "Total Advances",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "total_tax",
+      "fieldtype": "Currency",
+      "label": "Total Tax",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "grand_total",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Grand Total",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "balance_due",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Balance Due",
+      "read_only": 1
+    },
+    {
+      "fieldname": "sales_invoice",
+      "fieldtype": "Link",
+      "label": "Sales Invoice",
+      "options": "Sales Invoice",
+      "read_only": 1
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Hotel PMS",
+  "name": "Folio",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Hotel Manager",
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Front Desk",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "report": 1,
+      "role": "Accountant"
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

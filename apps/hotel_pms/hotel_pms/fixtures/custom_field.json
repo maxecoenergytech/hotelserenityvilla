@@ -1,0 +1,37 @@
+[
+  {
+    "doctype": "Custom Field",
+    "name": "Sales Invoice-hotel_folio",
+    "dt": "Sales Invoice",
+    "module": "Hotel PMS",
+    "fieldname": "hotel_folio",
+    "label": "Hotel Folio",
+    "fieldtype": "Link",
+    "options": "Folio",
+    "insert_after": "customer",
+    "read_only": 1
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Sales Invoice-booking_source",
+    "dt": "Sales Invoice",
+    "module": "Hotel PMS",
+    "fieldname": "booking_source",
+    "label": "Booking Source",
+    "fieldtype": "Link",
+    "options": "Booking Source",
+    "insert_after": "hotel_folio",
+    "read_only": 1
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Sales Invoice-hotel_discount_amount",
+    "dt": "Sales Invoice",
+    "module": "Hotel PMS",
+    "fieldname": "hotel_discount_amount",
+    "label": "Hotel Discount Amount",
+    "fieldtype": "Currency",
+    "insert_after": "booking_source",
+    "read_only": 1
+  }
+]

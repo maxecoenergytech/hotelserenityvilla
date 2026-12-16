@@ -1,0 +1,198 @@
+{
+  "property": {
+    "shortName": "Serenity Villa",
+    "heroTitle": "Hotel Serenity Villa, Guwahati",
+    "heroSubtitle": "Comfortable boutique rooms and home-cooked dining on VIP Road, minutes from Pratiksha Hospital and city transit.",
+    "name": "Hotel Serenity Villa",
+    "tagline": "Warm, peaceful homestyle hospitality in the heart of Borbari, Guwahati.",
+    "established": "2024"
+  },
+  "contact": {
+    "phoneHref": "tel:+910000000000",
+    "whatsappDisplay": "+91 00000 00000",
+    "address": "VIP Road, Borbari, Jonaki Nagar (Behind Nilkamal Showroom, near Pratiksha Hospital), Hengrabari, Guwahati, Assam 781036",
+    "phone": "+91 00000 00000",
+    "whatsappNumber": "910000000000",
+    "email": "reservations@hotelserenityvilla.com",
+    "checkIn": "12:00 PM",
+    "checkOut": "11:00 AM",
+    "restaurantHours": {
+      "breakfast": "7:30 AM – 10:30 AM",
+      "lunch": "12:30 PM – 3:30 PM",
+      "dinner": "7:30 PM – 10:30 PM"
+    },
+    "mapCoordinates": "26.1584° N, 91.8152° E"
+  },
+  "portal": {
+    "baseUrl": "https://portal.hotelserenityvilla.com",
+    "enquiryWebFormUrl": "https://portal.hotelserenityvilla.com/enquiry",
+    "staffLoginUrl": "https://portal.hotelserenityvilla.com/login",
+    "managerDashboardUrl": "https://portal.hotelserenityvilla.com/app/executive-view",
+    "guestPortalUrl": "https://portal.hotelserenityvilla.com/guest",
+    "restaurantPosUrl": "https://portal.hotelserenityvilla.com/pos",
+    "reports": {
+      "overviewUrl": "https://portal.hotelserenityvilla.com/app/executive-view",
+      "occupancyUrl": "https://portal.hotelserenityvilla.com/app/query-report/Room%20Occupancy",
+      "revenueUrl": "https://portal.hotelserenityvilla.com/app/query-report/Daily%20Revenue%20Summary",
+      "restaurantSalesUrl": "https://portal.hotelserenityvilla.com/app/query-report/Restaurant%20Sales%20by%20Item",
+      "outstandingFoliosUrl": "https://portal.hotelserenityvilla.com/app/query-report/Outstanding%20Folios"
+    }
+  },
+  "highlights": [
+    {
+      "id": "rooms",
+      "title": "Cozy Boutique Rooms",
+      "description": "Clean, quiet Standard and Deluxe rooms with AC, King beds, and balcony options.",
+      "href": "/rooms"
+    },
+    {
+      "id": "restaurant",
+      "title": "In-House Dining",
+      "description": "Freshly prepared Indian, Assamese, and comfort meals served dine-in or to your room.",
+      "href": "/restaurant"
+    },
+    {
+      "id": "location",
+      "title": "VIP Road, Borbari",
+      "description": "200m from Pratiksha Hospital with 24-hour front desk and free on-site parking.",
+      "href": "/contact"
+    },
+    {
+      "id": "comfort",
+      "title": "Home-Like Stay",
+      "description": "Complimentary Wi-Fi, luggage storage, and attentive local hospitality.",
+      "href": "/rooms"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "standard-room",
+      "name": "Standard Room",
+      "category": "Standard",
+      "rateFrom": "1,200",
+      "currency": "Rs.",
+      "size": "240 sq ft",
+      "capacity": "2 Guests",
+      "bed": "Queen Bed",
+      "featured": true,
+      "summary": "Clean, comfortable room ideal for solo travellers, medical visitors, and short business stays.",
+      "amenities": [
+        "Complimentary Wi-Fi",
+        "24-Hour Front Desk",
+        "En-Suite Bathroom",
+        "Free Parking"
+      ]
+    },
+    {
+      "id": "deluxe-ac-room",
+      "name": "Deluxe AC Room",
+      "category": "Deluxe",
+      "rateFrom": "1,800",
+      "currency": "Rs.",
+      "size": "320 sq ft",
+      "capacity": "2–3 Guests",
+      "bed": "King Bed",
+      "featured": true,
+      "summary": "Spacious air-conditioned room with a King-size bed, seating area, and select balcony views.",
+      "amenities": [
+        "Air Conditioning",
+        "Balcony / Terrace Option",
+        "Complimentary Wi-Fi",
+        "Room Service"
+      ]
+    },
+    {
+      "id": "serenity-family-suite",
+      "name": "Serenity Family Suite",
+      "category": "Family",
+      "rateFrom": "2,500",
+      "currency": "Rs.",
+      "size": "450 sq ft",
+      "capacity": "4 Guests",
+      "bed": "King Bed + Extra Bedding",
+      "featured": true,
+      "summary": "Generous homestyle suite tailored for families and longer stays near VIP Road, Guwahati.",
+      "amenities": [
+        "Air Conditioning",
+        "Shared Kitchenette Access",
+        "Free On-Site Parking",
+        "Flexible Check-in"
+      ]
+    }
+  ],
+  "restaurant": {
+    "name": "Serenity Kitchen",
+    "tagline": "Fresh home-style Assamese, North Indian, and all-day comfort dining.",
+    "categories": [
+      {
+        "name": "Breakfast & Beverages",
+        "items": [
+          {
+            "name": "Assam Masala Chai / Filter Coffee",
+            "description": "Freshly brewed Assam tea with crushed ginger and cardamom, or hot coffee.",
+            "price": "60",
+            "dietary": "Vegetarian"
+          },
+          {
+            "name": "Aloo Paratha with Curd & Pickle",
+            "description": "Two homestyle stuffed flatbreads served warm with fresh curd.",
+            "price": "140",
+            "dietary": "Vegetarian"
+          }
+        ]
+      },
+      {
+        "name": "Main Course & Thalis",
+        "items": [
+          {
+            "name": "Serenity Veg Thali",
+            "description": "Steamed rice, rotis, dal, seasonal sabzi, salad, and papad.",
+            "price": "220",
+            "dietary": "Vegetarian"
+          },
+          {
+            "name": "Paneer Butter Masala & Butter Naan",
+            "description": "Rich tomato-cashew gravy with soft cottage cheese and two butter naans.",
+            "price": "290",
+            "dietary": "Signature"
+          },
+          {
+            "name": "Home-Style Chicken Curry & Rice",
+            "description": "Slow-simmered spiced chicken curry served with steamed Joha rice.",
+            "price": "320",
+            "dietary": "Chef's Special"
+          }
+        ]
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "quote": "Helpful management, clean rooms, and a cozy home-like feel right near VIP Road and Pratiksha Hospital.",
+      "author": "Verified Guest",
+      "source": "Google Reviews"
+    },
+    {
+      "quote": "Great value for money with peaceful surroundings and attentive staff.",
+      "author": "Verified Guest",
+      "source": "MakeMyTrip / Goibibo"
+    }
+  ],
+  "gallery": [
+    {
+      "title": "Hotel Serenity Villa Exterior",
+      "category": "Grounds",
+      "caption": "Quiet residential stay on VIP Road, Borbari, Guwahati."
+    },
+    {
+      "title": "Deluxe AC Room",
+      "category": "Rooms",
+      "caption": "King-size bedding with clean modern interiors."
+    },
+    {
+      "title": "Serenity Kitchen",
+      "category": "Restaurant",
+      "caption": "Freshly prepared meals delivered to your table or room."
+    }
+  ]
+}

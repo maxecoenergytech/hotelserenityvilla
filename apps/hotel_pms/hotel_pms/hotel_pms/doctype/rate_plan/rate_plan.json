@@ -1,0 +1,90 @@
+{
+  "actions": [],
+  "autoname": "format:RP-{room_type}-{####}",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "plan_name",
+    "room_type",
+    "valid_from",
+    "valid_to",
+    "weekday_rate",
+    "weekend_rate",
+    "is_active"
+  ],
+  "fields": [
+    {
+      "fieldname": "plan_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Plan Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "room_type",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Room Type",
+      "options": "Room Type",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_from",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Valid From",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_to",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Valid To",
+      "reqd": 1
+    },
+    {
+      "fieldname": "weekday_rate",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Weekday Rate",
+      "reqd": 1
+    },
+    {
+      "fieldname": "weekend_rate",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Weekend Rate",
+      "reqd": 1
+    },
+    {
+      "default": "1",
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "label": "Is Active"
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Hotel PMS",
+  "name": "Rate Plan",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Hotel Manager",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Front Desk"
+    }
+  ],
+  "sort_field": "valid_from",
+  "sort_order": "ASC",
+  "track_changes": 1
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "doctype": "Role",
+    "name": "Waiter",
+    "role_name": "Waiter",
+    "desk_access": 1,
+    "is_custom": 1
+  },
+  {
+    "doctype": "Role",
+    "name": "Kitchen Staff",
+    "role_name": "Kitchen Staff",
+    "desk_access": 1,
+    "is_custom": 1
+  },
+  {
+    "doctype": "Role",
+    "name": "Restaurant Manager",
+    "role_name": "Restaurant Manager",
+    "desk_access": 1,
+    "is_custom": 1
+  }
+]

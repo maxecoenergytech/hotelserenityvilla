@@ -1,0 +1,1 @@
+# Database schema migration patches for restaurant_pos

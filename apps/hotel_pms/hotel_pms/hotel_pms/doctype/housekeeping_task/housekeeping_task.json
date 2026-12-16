@@ -1,0 +1,105 @@
+{
+  "actions": [],
+  "autoname": "format:HK-{YYYY}-{#####}",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "room",
+    "assignee",
+    "task_type",
+    "status",
+    "scheduled_date",
+    "checklist_json",
+    "photo",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "room",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Room",
+      "options": "Room",
+      "reqd": 1
+    },
+    {
+      "fieldname": "assignee",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Assignee",
+      "options": "Employee"
+    },
+    {
+      "default": "Cleaning",
+      "fieldname": "task_type",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Task Type",
+      "options": "Cleaning\nInspection\nTurndown\nMaintenance",
+      "reqd": 1
+    },
+    {
+      "default": "Pending",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Pending\nIn Progress\nCompleted\nCancelled",
+      "reqd": 1
+    },
+    {
+      "fieldname": "scheduled_date",
+      "fieldtype": "Date",
+      "label": "Scheduled Date"
+    },
+    {
+      "fieldname": "checklist_json",
+      "fieldtype": "Code",
+      "label": "Checklist",
+      "options": "JSON"
+    },
+    {
+      "fieldname": "photo",
+      "fieldtype": "Attach Image",
+      "label": "Photo"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Small Text",
+      "label": "Notes"
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Hotel PMS",
+  "name": "Housekeeping Task",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Hotel Manager",
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Front Desk",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "report": 1,
+      "role": "Housekeeping",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

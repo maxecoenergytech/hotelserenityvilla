@@ -1,0 +1,18 @@
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "executive_view"
+authors = [
+    { name = "Hotel & Restaurant ERP Team", email = "dev@example.com" }
+]
+description = "Read-only Executive Dashboard, Daily Activity Reports, and Nightly Snapshots for Hotel & Restaurant ERP"
+requires-python = ">=3.11"
+readme = "README.md"
+dynamic = ["version"]
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<16.0.0"
+erpnext = ">=15.0.0,<16.0.0"
+hrms = ">=15.0.0,<16.0.0"

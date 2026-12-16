@@ -1,0 +1,29 @@
+{
+  "content": null,
+  "creation": "2026-12-16 00:00:00.000000",
+  "docstatus": 0,
+  "doctype": "Page",
+  "idx": 0,
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Hotel PMS",
+  "name": "tape-chart",
+  "owner": "Administrator",
+  "page_name": "tape-chart",
+  "roles": [
+    {
+      "role": "Front Desk"
+    },
+    {
+      "role": "Hotel Manager"
+    },
+    {
+      "role": "System Manager"
+    }
+  ],
+  "script": null,
+  "standard": "Yes",
+  "style": null,
+  "system_page": 0,
+  "title": "Tape Chart"
+}

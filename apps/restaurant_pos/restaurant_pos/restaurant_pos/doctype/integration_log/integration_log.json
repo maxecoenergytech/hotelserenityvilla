@@ -1,0 +1,130 @@
+{
+  "actions": [],
+  "autoname": "field:event_id",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "event_id",
+    "direction",
+    "contract_version",
+    "reference_doctype",
+    "reference_name",
+    "idempotency_key",
+    "payload_hash",
+    "payload",
+    "status",
+    "retry_count",
+    "max_retries",
+    "next_retry_at",
+    "error"
+  ],
+  "fields": [
+    {
+      "fieldname": "event_id",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Event ID",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "default": "Outbound",
+      "fieldname": "direction",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Direction",
+      "options": "Outbound\nInbound",
+      "reqd": 1
+    },
+    {
+      "default": "v1",
+      "fieldname": "contract_version",
+      "fieldtype": "Data",
+      "label": "Contract Version"
+    },
+    {
+      "fieldname": "reference_doctype",
+      "fieldtype": "Data",
+      "label": "Reference DocType"
+    },
+    {
+      "fieldname": "reference_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Reference Name"
+    },
+    {
+      "fieldname": "idempotency_key",
+      "fieldtype": "Data",
+      "label": "Idempotency Key"
+    },
+    {
+      "fieldname": "payload_hash",
+      "fieldtype": "Data",
+      "label": "Payload Hash"
+    },
+    {
+      "fieldname": "payload",
+      "fieldtype": "Code",
+      "label": "Payload",
+      "options": "JSON"
+    },
+    {
+      "default": "Pending",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Pending\nSuccess\nRetrying\nFailed",
+      "reqd": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "retry_count",
+      "fieldtype": "Int",
+      "in_list_view": 1,
+      "label": "Retry Count"
+    },
+    {
+      "default": "3",
+      "fieldname": "max_retries",
+      "fieldtype": "Int",
+      "label": "Max Retries"
+    },
+    {
+      "fieldname": "next_retry_at",
+      "fieldtype": "Datetime",
+      "label": "Next Retry At"
+    },
+    {
+      "fieldname": "error",
+      "fieldtype": "Text",
+      "label": "Error"
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Restaurant POS",
+  "name": "Integration Log",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Restaurant Manager",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "System Manager",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

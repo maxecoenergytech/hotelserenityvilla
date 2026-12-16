@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.config.json';
+---
+
+<BaseLayout
+  title={`Restaurant & Menu — ${site.property.name}`}
+  description={`Seasonal menu and dining hours at ${site.restaurant.name}.`}
+>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+      <div class="lg:col-span-7 space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-forest-light dark:text-forest-mint">
+          All-Day Dining
+        </p>
+        <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-ink dark:text-ink-light">
+          {site.restaurant.name}
+        </h1>
+        <p class="text-base text-ink-muted dark:text-ink-lightMuted leading-relaxed max-w-2xl">
+          {site.restaurant.tagline} Non-resident guests are welcome for breakfast, lunch, and dinner.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 rounded-2xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-5 sm:p-6 shadow-sm">
+        <h2 class="font-serif text-base font-semibold text-forest dark:text-forest-mint mb-3">
+          Opening Hours
+        </h2>
+        <dl class="space-y-2 text-sm">
+          <div class="flex justify-between">
+            <dt class="text-ink-muted dark:text-ink-lightMuted">Breakfast</dt>
+            <dd class="font-medium text-ink dark:text-ink-light">{site.contact.restaurantHours.breakfast}</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-ink-muted dark:text-ink-lightMuted">Lunch</dt>
+            <dd class="font-medium text-ink dark:text-ink-light">{site.contact.restaurantHours.lunch}</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-ink-muted dark:text-ink-lightMuted">Dinner</dt>
+            <dd class="font-medium text-ink dark:text-ink-light">{site.contact.restaurantHours.dinner}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="space-y-12">
+      {
+        site.restaurant.categories.map((category) => (
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-forest dark:text-forest-mint pb-3 border-b border-forest/15 dark:border-white/15 mb-6">
+              {category.name}
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {
+                category.items.map((item) => (
+                  <article class="rounded-2xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-6 shadow-sm flex flex-col justify-between space-y-4">
+                    <div>
+                      <div class="flex items-start justify-between gap-3">
+                        <h3 class="font-serif text-lg font-semibold text-ink dark:text-ink-light">
+                          {item.name}
+                        </h3>
+                        <span class="shrink-0 font-semibold text-sm text-forest dark:text-forest-mint">
+                          Rs. {item.price}
+                        </span>
+                      </div>
+                      <p class="mt-2 text-sm text-ink-muted dark:text-ink-lightMuted leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                    <div>
+                      <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-forest/10 dark:bg-forest-mint/15 text-forest dark:text-forest-mint">
+                        {item.dietary}
+                      </span>
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 text-center">
+      <a
+        href={`${site.portal.enquiryWebFormUrl}?enquiry_type=Table+Reservation`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-forest hover:bg-forest-light text-white text-sm font-semibold shadow-sm transition-colors"
+      >
+        Reserve a Table via Portal &rarr;
+      </a>
+    </div>
+  </section>
+</BaseLayout>

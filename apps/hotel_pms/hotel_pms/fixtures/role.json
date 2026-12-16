@@ -1,0 +1,26 @@
+[
+  {
+    "doctype": "Role",
+    "role_name": "Hotel Manager",
+    "desk_access": 1,
+    "two_factor_auth": 1
+  },
+  {
+    "doctype": "Role",
+    "role_name": "Front Desk",
+    "desk_access": 1,
+    "two_factor_auth": 0
+  },
+  {
+    "doctype": "Role",
+    "role_name": "Housekeeping",
+    "desk_access": 1,
+    "two_factor_auth": 0
+  },
+  {
+    "doctype": "Role",
+    "role_name": "Accountant",
+    "desk_access": 1,
+    "two_factor_auth": 0
+  }
+]

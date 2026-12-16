@@ -1,0 +1,64 @@
+services:
+  mariadb:
+    image: mariadb:10.6
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db-data:/var/lib/mysql
+
+  redis-cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  redis-queue:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  frappe-web:
+    image: frappe/erpnext:${ERPNEXT_VERSION:-version-15}
+    restart: unless-stopped
+    depends_on:
+      - mariadb
+      - redis-cache
+      - redis-queue
+    volumes:
+      - sites-data:/home/frappe/frappe-bench/sites
+      - ../apps:/home/frappe/frappe-bench/custom-apps:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  frappe-worker:
+    image: frappe/erpnext:${ERPNEXT_VERSION:-version-15}
+    restart: unless-stopped
+    command: bench worker --queue default,short,long
+    depends_on:
+      - mariadb
+      - redis-queue
+    volumes:
+      - sites-data:/home/frappe/frappe-bench/sites
+
+  frappe-scheduler:
+    image: frappe/erpnext:${ERPNEXT_VERSION:-version-15}
+    restart: unless-stopped
+    command: bench schedule
+    depends_on:
+      - mariadb
+      - redis-queue
+    volumes:
+      - sites-data:/home/frappe/frappe-bench/sites
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - frappe-web
+
+volumes:
+  db-data:
+  sites-data:

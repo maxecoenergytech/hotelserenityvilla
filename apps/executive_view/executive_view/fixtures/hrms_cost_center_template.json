@@ -1,0 +1,79 @@
+{
+  "template_version": "1.0",
+  "description": "HRMS Shift, Leave, and Payroll Cost-Centre Mapping Template for Hotel & Restaurant ERP",
+  "profit_centres": {
+    "Hotel": {
+      "cost_center": "Hotel",
+      "departments": ["Front Desk", "Housekeeping", "Maintenance"]
+    },
+    "Restaurant": {
+      "cost_center": "Restaurant",
+      "departments": ["Restaurant", "Kitchen", "Stewarding"]
+    }
+  },
+  "shift_types": [
+    {
+      "doctype": "Shift Type",
+      "name": "Morning Shift",
+      "start_time": "06:00:00",
+      "end_time": "14:00:00",
+      "late_entry_grace_period": 15,
+      "early_exit_grace_period": 15,
+      "enable_auto_attendance": 1
+    },
+    {
+      "doctype": "Shift Type",
+      "name": "Afternoon Shift",
+      "start_time": "14:00:00",
+      "end_time": "22:00:00",
+      "late_entry_grace_period": 15,
+      "early_exit_grace_period": 15,
+      "enable_auto_attendance": 1
+    },
+    {
+      "doctype": "Shift Type",
+      "name": "Night Shift",
+      "start_time": "22:00:00",
+      "end_time": "06:00:00",
+      "late_entry_grace_period": 15,
+      "early_exit_grace_period": 15,
+      "enable_auto_attendance": 1
+    }
+  ],
+  "leave_types": [
+    {
+      "doctype": "Leave Type",
+      "name": "Casual Leave",
+      "max_leaves_allowed": 12,
+      "is_carry_forward": 0,
+      "is_lwp": 0
+    },
+    {
+      "doctype": "Leave Type",
+      "name": "Sick Leave",
+      "max_leaves_allowed": 10,
+      "is_carry_forward": 0,
+      "is_lwp": 0
+    },
+    {
+      "doctype": "Leave Type",
+      "name": "Earned Leave",
+      "max_leaves_allowed": 15,
+      "is_carry_forward": 1,
+      "is_lwp": 0
+    },
+    {
+      "doctype": "Leave Type",
+      "name": "Leave Without Pay",
+      "max_leaves_allowed": 0,
+      "is_carry_forward": 0,
+      "is_lwp": 1
+    }
+  ],
+  "payroll_cost_center_rules": {
+    "require_payroll_cost_center": true,
+    "allowed_cost_centers": ["Hotel", "Restaurant"],
+    "restricted_salary_roles": ["Owner", "HR Manager"],
+    "public_staff_fields": ["employee", "employee_name", "department", "designation", "shift", "cost_center"]
+  }
+}

@@ -1,0 +1,121 @@
+<div class="pos-terminal-page">
+  <header class="pos-header">
+    <div class="pos-header-left">
+      <h2 class="pos-title">Restaurant POS</h2>
+      <div class="pos-outlet-wrap">
+        <label for="pos-outlet-select" class="pos-label">Outlet</label>
+        <select id="pos-outlet-select" class="pos-select" aria-label="Select Restaurant Outlet"></select>
+      </div>
+    </div>
+
+    <div class="pos-order-type-tabs" role="tablist" aria-label="Order Type">
+      <button type="button" class="pos-tab-btn is-active" data-order-type="Dine-in" role="tab" aria-selected="true">
+        Dine-in
+      </button>
+      <button type="button" class="pos-tab-btn" data-order-type="Takeaway" role="tab" aria-selected="false">
+        Takeaway
+      </button>
+      <button type="button" class="pos-tab-btn" data-order-type="Room" role="tab" aria-selected="false">
+        Room Service
+      </button>
+    </div>
+
+    <div class="pos-header-right">
+      <div id="pos-table-selector-wrap" class="pos-context-selector">
+        <label for="pos-table-select" class="pos-label">Table</label>
+        <select id="pos-table-select" class="pos-select" aria-label="Select Table"></select>
+        <span id="pos-selected-table-status" class="pos-status-pill is-free is-hidden">Free</span>
+      </div>
+      <div id="pos-room-selector-wrap" class="pos-context-selector is-hidden">
+        <label for="pos-room-select" class="pos-label">In-House Room</label>
+        <select id="pos-room-select" class="pos-select" aria-label="Select In-House Room"></select>
+        <button type="button" id="pos-refresh-rooms-btn" class="pos-btn pos-btn-ghost" title="Refresh In-House Rooms">
+          Refresh
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="pos-table-status-bar" class="pos-table-status-bar" aria-label="Table Statuses">
+    <div class="pos-status-legend" role="group" aria-label="Filter tables by status">
+      <button type="button" class="pos-status-pill pos-status-filter is-all is-active" data-status-filter="All">All</button>
+      <button type="button" class="pos-status-pill pos-status-filter is-free" data-status-filter="Free">Free</button>
+      <button type="button" class="pos-status-pill pos-status-filter is-cooking" data-status-filter="Cooking">Cooking</button>
+      <button type="button" class="pos-status-pill pos-status-filter is-open" data-status-filter="Open">Open</button>
+      <button type="button" class="pos-status-pill pos-status-filter is-ready" data-status-filter="Ready">Ready</button>
+      <button type="button" class="pos-status-pill pos-status-filter is-bill-due" data-status-filter="Bill due">Bill due</button>
+    </div>
+    <div id="pos-table-pills" class="pos-table-pills" aria-live="polite"></div>
+  </section>
+
+  <main class="pos-workspace">
+    <section class="pos-menu-panel" aria-label="Menu">
+      <div class="pos-menu-toolbar">
+        <div id="pos-category-bar" class="pos-category-bar" role="tablist" aria-label="Menu Categories"></div>
+        <div class="pos-search-wrap">
+          <input
+            type="search"
+            id="pos-item-search"
+            class="pos-search-input"
+            placeholder="Search menu items..."
+            aria-label="Search menu items"
+          />
+        </div>
+      </div>
+
+      <div id="pos-menu-grid" class="pos-menu-grid" aria-live="polite"></div>
+    </section>
+
+    <aside class="pos-cart-panel" aria-label="Current Order Cart">
+      <div class="pos-cart-header">
+        <div>
+          <h3 class="pos-cart-title">Current Order</h3>
+          <p id="pos-cart-context" class="pos-cart-subtitle">Dine-in</p>
+        </div>
+        <span id="pos-active-order-badge" class="pos-order-badge is-hidden"></span>
+      </div>
+
+      <div id="pos-cart-items" class="pos-cart-items"></div>
+
+      <div class="pos-cart-notes-wrap">
+        <label for="pos-order-notes" class="pos-label">Kitchen / Order Notes</label>
+        <input
+          type="text"
+          id="pos-order-notes"
+          class="pos-input"
+          placeholder="Allergies, spice level, special instructions..."
+        />
+      </div>
+
+      <div class="pos-cart-totals">
+        <div class="pos-total-row">
+          <span>Subtotal</span>
+          <span id="pos-net-total" class="pos-money">0.00</span>
+        </div>
+        <div class="pos-total-row">
+          <span>Tax (<span id="pos-tax-rate-label">5.0</span>%)</span>
+          <span id="pos-tax-total" class="pos-money">0.00</span>
+        </div>
+        <div class="pos-total-row pos-total-grand">
+          <span>Grand Total</span>
+          <span id="pos-grand-total" class="pos-money">0.00</span>
+        </div>
+      </div>
+
+      <div class="pos-cart-actions">
+        <button type="button" id="pos-void-btn" class="pos-btn pos-btn-danger pos-touch-btn">
+          Void Order
+        </button>
+        <button type="button" id="pos-send-kot-btn" class="pos-btn pos-btn-primary pos-touch-btn">
+          Send KOT
+        </button>
+        <button type="button" id="pos-charge-room-btn" class="pos-btn pos-btn-secondary pos-touch-btn">
+          Charge to room
+        </button>
+        <button type="button" id="pos-print-bill-btn" class="pos-btn pos-btn-ghost pos-touch-btn">
+          Print bill
+        </button>
+      </div>
+    </aside>
+  </main>
+</div>

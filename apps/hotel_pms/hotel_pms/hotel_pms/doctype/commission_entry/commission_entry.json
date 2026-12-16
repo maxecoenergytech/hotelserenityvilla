@@ -1,0 +1,120 @@
+{
+  "actions": [],
+  "autoname": "format:COMM-{YYYY}-{#####}",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "reservation",
+    "booking_source",
+    "partner_type",
+    "partner_or_salesperson",
+    "basis_amount",
+    "rate",
+    "commission_amount",
+    "status",
+    "sales_invoice",
+    "payment_reference"
+  ],
+  "fields": [
+    {
+      "fieldname": "reservation",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Reservation",
+      "options": "Reservation",
+      "reqd": 1
+    },
+    {
+      "fieldname": "booking_source",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Booking Source",
+      "options": "Booking Source",
+      "reqd": 1
+    },
+    {
+      "default": "Sales Partner",
+      "fieldname": "partner_type",
+      "fieldtype": "Select",
+      "label": "Partner Type",
+      "options": "Sales Partner\nSales Person",
+      "reqd": 1
+    },
+    {
+      "fieldname": "partner_or_salesperson",
+      "fieldtype": "Dynamic Link",
+      "in_list_view": 1,
+      "label": "Partner / Salesperson",
+      "options": "partner_type",
+      "reqd": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "basis_amount",
+      "fieldtype": "Currency",
+      "label": "Basis Amount (Net Room)",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "rate",
+      "fieldtype": "Percent",
+      "label": "Commission Rate (%)",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "commission_amount",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Commission Amount",
+      "read_only": 1
+    },
+    {
+      "default": "Accrued",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Accrued\nApproved\nPaid\nReversed",
+      "reqd": 1
+    },
+    {
+      "fieldname": "sales_invoice",
+      "fieldtype": "Link",
+      "label": "Sales Invoice",
+      "options": "Sales Invoice"
+    },
+    {
+      "fieldname": "payment_reference",
+      "fieldtype": "Data",
+      "label": "Payment Reference"
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Hotel PMS",
+  "name": "Commission Entry",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Hotel Manager",
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Accountant",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

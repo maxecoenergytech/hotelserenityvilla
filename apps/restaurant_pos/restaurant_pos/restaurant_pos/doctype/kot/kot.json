@@ -1,0 +1,112 @@
+{
+  "actions": [],
+  "autoname": "naming_series:",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "table_order",
+    "outlet",
+    "kitchen_station",
+    "table_number",
+    "order_type",
+    "status",
+    "items_json",
+    "created_at"
+  ],
+  "fields": [
+    {
+      "default": "KOT-.YYYY.-.#####",
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Series",
+      "options": "KOT-.YYYY.-.#####",
+      "reqd": 1
+    },
+    {
+      "fieldname": "table_order",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Table Order",
+      "options": "Table Order",
+      "reqd": 1
+    },
+    {
+      "fieldname": "outlet",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Outlet",
+      "options": "Restaurant Outlet",
+      "reqd": 1
+    },
+    {
+      "fieldname": "kitchen_station",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Kitchen Station",
+      "options": "Kitchen Station",
+      "reqd": 1
+    },
+    {
+      "fieldname": "table_number",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Table Number"
+    },
+    {
+      "fieldname": "order_type",
+      "fieldtype": "Data",
+      "label": "Order Type"
+    },
+    {
+      "default": "New",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "New\nPreparing\nReady\nServed\nVoid",
+      "reqd": 1
+    },
+    {
+      "fieldname": "items_json",
+      "fieldtype": "Code",
+      "label": "Items JSON",
+      "options": "JSON"
+    },
+    {
+      "fieldname": "created_at",
+      "fieldtype": "Datetime",
+      "label": "Created At"
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Restaurant POS",
+  "name": "KOT",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Restaurant Manager",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Kitchen Staff",
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "role": "Waiter"
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

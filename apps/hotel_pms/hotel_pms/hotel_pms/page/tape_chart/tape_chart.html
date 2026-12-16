@@ -1,0 +1,70 @@
+<section class="tape-chart-shell" aria-label="Room Availability Tape Chart">
+  <header class="tape-chart-toolbar" role="region" aria-label="Tape Chart Filters and Actions">
+    <div class="tape-chart-filters">
+      <div class="tc-field">
+        <label for="tc-start-date">From</label>
+        <input id="tc-start-date" type="date" class="form-control tc-input" aria-label="Start date" />
+      </div>
+      <div class="tc-field">
+        <label for="tc-days-range">Range</label>
+        <select id="tc-days-range" class="form-control tc-input" aria-label="Number of days">
+          <option value="7">7 Days</option>
+          <option value="14" selected>14 Days</option>
+          <option value="30">30 Days</option>
+        </select>
+      </div>
+      <div class="tc-field">
+        <label for="tc-room-type">Room Type</label>
+        <select id="tc-room-type" class="form-control tc-input" aria-label="Filter by room type">
+          <option value="">All Room Types</option>
+        </select>
+      </div>
+      <div class="tc-field">
+        <label for="tc-status-filter">Room Status</label>
+        <select id="tc-status-filter" class="form-control tc-input" aria-label="Filter by room status">
+          <option value="">All Statuses</option>
+          <option value="Available">Available</option>
+          <option value="Occupied">Occupied</option>
+          <option value="Dirty">Dirty</option>
+          <option value="Cleaning">Cleaning</option>
+          <option value="Out of Order">Out of Order</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tape-chart-actions">
+      <button type="button" class="btn btn-default btn-sm tc-btn-refresh" aria-label="Refresh tape chart">
+        Refresh
+      </button>
+      <button type="button" class="btn btn-primary btn-sm tc-btn-new-res" aria-label="Create new reservation">
+        + New Reservation
+      </button>
+    </div>
+  </header>
+
+  <div class="tc-preview-banner" role="status" aria-live="polite" hidden>
+    Showing sample preview data because no live Room or Reservation records were returned.
+  </div>
+
+  <aside class="tape-chart-legend" aria-label="Room Status and Booking Source Legend">
+    <div class="tc-legend-group">
+      <span class="tc-legend-title">Room Status:</span>
+      <span class="tc-badge tc-status-available">Available</span>
+      <span class="tc-badge tc-status-occupied">Occupied</span>
+      <span class="tc-badge tc-status-dirty">Dirty</span>
+      <span class="tc-badge tc-status-cleaning">Cleaning</span>
+      <span class="tc-badge tc-status-out-of-order">Out of Order</span>
+    </div>
+    <div class="tc-legend-group">
+      <span class="tc-legend-title">Booking Source:</span>
+      <span class="tc-source-badge tc-source-online">Online / OTA</span>
+      <span class="tc-source-badge tc-source-direct">Direct Website</span>
+      <span class="tc-source-badge tc-source-offline">Walk-in / Offline</span>
+      <span class="tc-source-badge tc-source-agent">Agent / Corporate</span>
+    </div>
+  </aside>
+
+  <main class="tape-chart-grid-wrapper" tabindex="0" aria-label="Rooms by Date Availability Grid">
+    <div class="tape-chart-grid" role="grid" aria-readonly="true"></div>
+  </main>
+</section>

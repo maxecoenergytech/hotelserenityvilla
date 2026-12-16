@@ -1,0 +1,1 @@
+hotel_pms.patches.v0_1.setup_hotel_pms

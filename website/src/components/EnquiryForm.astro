@@ -1,0 +1,110 @@
+---
+import site from '../data/site.config.json';
+
+interface Props {
+  heading?: string;
+  compact?: boolean;
+}
+
+const { heading = 'Send an Enquiry', compact = false } = Astro.props;
+---
+
+<form
+  action={site.portal.enquiryWebFormUrl}
+  method="GET"
+  target="_blank"
+  rel="noopener noreferrer"
+  class={`rounded-2xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard shadow-sm ${
+    compact ? 'p-6' : 'p-6 sm:p-8'
+  } space-y-4`}
+>
+  <div>
+    <h3 class="font-serif text-xl sm:text-2xl font-semibold text-forest dark:text-ink-light">
+      {heading}
+    </h3>
+    <p class="mt-1 text-xs sm:text-sm text-ink-muted dark:text-ink-lightMuted">
+      Submitting opens our secure portal Web Form ({site.portal.baseUrl}) in a new tab. No personal data is stored on this static site.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label for="enquiry-name" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted dark:text-ink-lightMuted mb-1.5">
+        Full Name
+      </label>
+      <input
+        id="enquiry-name"
+        name="full_name"
+        type="text"
+        required
+        placeholder="Aarav Sharma"
+        class="w-full rounded-lg border border-forest/20 dark:border-white/20 bg-cream dark:bg-cream-dark px-3.5 py-2.5 text-sm text-ink dark:text-ink-light placeholder:text-ink-muted/60 focus:border-forest dark:focus:border-forest-mint focus:outline-none focus:ring-2 focus:ring-forest/20"
+      />
+    </div>
+
+    <div>
+      <label for="enquiry-phone" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted dark:text-ink-lightMuted mb-1.5">
+        Phone or WhatsApp
+      </label>
+      <input
+        id="enquiry-phone"
+        name="phone"
+        type="tel"
+        required
+        placeholder="+91 98765 43210"
+        class="w-full rounded-lg border border-forest/20 dark:border-white/20 bg-cream dark:bg-cream-dark px-3.5 py-2.5 text-sm text-ink dark:text-ink-light placeholder:text-ink-muted/60 focus:border-forest dark:focus:border-forest-mint focus:outline-none focus:ring-2 focus:ring-forest/20"
+      />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label for="enquiry-type" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted dark:text-ink-lightMuted mb-1.5">
+        Enquiry For
+      </label>
+      <select
+        id="enquiry-type"
+        name="enquiry_type"
+        class="w-full rounded-lg border border-forest/20 dark:border-white/20 bg-cream dark:bg-cream-dark px-3.5 py-2.5 text-sm text-ink dark:text-ink-light focus:border-forest dark:focus:border-forest-mint focus:outline-none focus:ring-2 focus:ring-forest/20"
+      >
+        <option value="Room Booking">Room Booking</option>
+        <option value="Table Reservation">Table Reservation</option>
+        <option value="Private Event">Private Event / Group</option>
+        <option value="General">General Enquiry</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="enquiry-date" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted dark:text-ink-lightMuted mb-1.5">
+        Preferred Date
+      </label>
+      <input
+        id="enquiry-date"
+        name="preferred_date"
+        type="date"
+        class="w-full rounded-lg border border-forest/20 dark:border-white/20 bg-cream dark:bg-cream-dark px-3.5 py-2.5 text-sm text-ink dark:text-ink-light focus:border-forest dark:focus:border-forest-mint focus:outline-none focus:ring-2 focus:ring-forest/20"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label for="enquiry-notes" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted dark:text-ink-lightMuted mb-1.5">
+      Notes (Guests, Room Preference, Dietary Notes)
+    </label>
+    <textarea
+      id="enquiry-notes"
+      name="notes"
+      rows={compact ? 2 : 3}
+      placeholder="2 guests, Garden Classic Room, arriving Friday afternoon..."
+      class="w-full rounded-lg border border-forest/20 dark:border-white/20 bg-cream dark:bg-cream-dark px-3.5 py-2.5 text-sm text-ink dark:text-ink-light placeholder:text-ink-muted/60 focus:border-forest dark:focus:border-forest-mint focus:outline-none focus:ring-2 focus:ring-forest/20"
+    ></textarea>
+  </div>
+
+  <button
+    type="submit"
+    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-forest hover:bg-forest-light text-white text-sm font-semibold shadow-sm transition-colors"
+  >
+    Continue to Portal Enquiry Form
+    <span aria-hidden="true">&rarr;</span>
+  </button>
+</form>

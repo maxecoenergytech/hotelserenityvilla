@@ -1,0 +1,84 @@
+[
+  {
+    "doctype": "Workflow",
+    "workflow_name": "Reservation Discount Approval",
+    "document_type": "Reservation",
+    "is_active": 1,
+    "send_email_alert": 0,
+    "workflow_state_field": "workflow_state",
+    "states": [
+      {
+        "state": "Pending Manager Approval",
+        "doc_status": "0",
+        "allow_edit": "Hotel Manager"
+      },
+      {
+        "state": "Approved",
+        "doc_status": "0",
+        "allow_edit": "Front Desk"
+      },
+      {
+        "state": "Rejected",
+        "doc_status": "0",
+        "allow_edit": "Hotel Manager"
+      }
+    ],
+    "transitions": [
+      {
+        "state": "Pending Manager Approval",
+        "action": "Approve",
+        "next_state": "Approved",
+        "allowed": "Hotel Manager",
+        "allow_self_approval": 1
+      },
+      {
+        "state": "Pending Manager Approval",
+        "action": "Reject",
+        "next_state": "Rejected",
+        "allowed": "Hotel Manager",
+        "allow_self_approval": 1
+      }
+    ]
+  },
+  {
+    "doctype": "Workflow",
+    "workflow_name": "Commission Settlement Approval",
+    "document_type": "Commission Entry",
+    "is_active": 1,
+    "send_email_alert": 0,
+    "workflow_state_field": "status",
+    "states": [
+      {
+        "state": "Accrued",
+        "doc_status": "0",
+        "allow_edit": "Accountant"
+      },
+      {
+        "state": "Approved",
+        "doc_status": "0",
+        "allow_edit": "Accountant"
+      },
+      {
+        "state": "Paid",
+        "doc_status": "1",
+        "allow_edit": "Accountant"
+      }
+    ],
+    "transitions": [
+      {
+        "state": "Accrued",
+        "action": "Approve",
+        "next_state": "Approved",
+        "allowed": "Accountant",
+        "allow_self_approval": 1
+      },
+      {
+        "state": "Approved",
+        "action": "Mark Paid",
+        "next_state": "Paid",
+        "allowed": "Accountant",
+        "allow_self_approval": 1
+      }
+    ]
+  }
+]

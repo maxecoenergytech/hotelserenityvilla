@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.config.json';
+---
+
+<BaseLayout
+  title={`Privacy Policy & Terms — ${site.property.name}`}
+  description="Privacy practices, enquiry handling, and stay terms."
+>
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
+    <div class="space-y-3 border-b border-forest/15 dark:border-white/15 pb-6">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-forest-light dark:text-forest-mint">
+        Legal &amp; Governance
+      </p>
+      <h1 class="font-serif text-4xl font-semibold text-ink dark:text-ink-light">
+        Privacy Policy &amp; Terms
+      </h1>
+      <p class="text-sm text-ink-muted dark:text-ink-lightMuted">
+        Effective for {site.property.name} public website
+      </p>
+    </div>
+
+    <div class="space-y-8 text-sm sm:text-base text-ink-muted dark:text-ink-lightMuted leading-relaxed">
+      <section class="space-y-2">
+        <h2 class="font-serif text-2xl font-semibold text-ink dark:text-ink-light">
+          1. Static Website &amp; Zero Data Storage
+        </h2>
+        <p>
+          This public website is a static informational site. It does not use tracking cookies, analytics beacons, or server-side databases, and it does not store guest records, reservations, or financial data.
+        </p>
+        <p>
+          The only browser storage used is a local preference key (<code class="px-1.5 py-0.5 rounded bg-forest/10 dark:bg-white/10 text-xs">theme</code>) in <code class="px-1.5 py-0.5 rounded bg-forest/10 dark:bg-white/10 text-xs">localStorage</code> to remember your light or dark mode selection.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-serif text-2xl font-semibold text-ink dark:text-ink-light">
+          2. Enquiries &amp; Portal Redirection
+        </h2>
+        <p>
+          When you submit a room or dining enquiry, your browser submits the form directly to our secure ERP portal at{' '}
+          <span class="font-mono text-xs">{site.portal.baseUrl}</span>. Authentication, booking confirmation, and guest identity records are processed exclusively within that portal.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-serif text-2xl font-semibold text-ink dark:text-ink-light">
+          3. Stay Terms &amp; Check-In Requirements
+        </h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li>Standard check-in is from {site.contact.checkIn}; check-out is until {site.contact.checkOut}.</li>
+          <li>Valid government-issued photo identification is required for all guests at check-in in accordance with local hospitality regulations.</li>
+          <li>Published room rates are indicative starting tariffs and are subject to applicable GST and seasonal availability.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-serif text-2xl font-semibold text-ink dark:text-ink-light">
+          4. Contact
+        </h2>
+        <p>
+          For questions regarding these terms or your booking data, please contact us at{' '}
+          <a href={`mailto:${site.contact.email}`} class="text-forest dark:text-forest-mint underline">
+            {site.contact.email}
+          </a>{' '}
+          or call {site.contact.phone}.
+        </p>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

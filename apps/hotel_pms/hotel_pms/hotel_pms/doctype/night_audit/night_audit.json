@@ -1,0 +1,99 @@
+{
+  "actions": [],
+  "autoname": "field:business_date",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "business_date",
+    "postings_made",
+    "room_revenue",
+    "tax_total",
+    "is_locked",
+    "audited_by",
+    "completed_at"
+  ],
+  "fields": [
+    {
+      "fieldname": "business_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Business Date",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "postings_made",
+      "fieldtype": "Int",
+      "in_list_view": 1,
+      "label": "Postings Made",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "room_revenue",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Room Revenue",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "tax_total",
+      "fieldtype": "Currency",
+      "label": "Tax Total",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "is_locked",
+      "fieldtype": "Check",
+      "in_list_view": 1,
+      "label": "Is Locked"
+    },
+    {
+      "fieldname": "audited_by",
+      "fieldtype": "Link",
+      "label": "Audited By",
+      "options": "User"
+    },
+    {
+      "fieldname": "completed_at",
+      "fieldtype": "Datetime",
+      "label": "Completed At",
+      "read_only": 1
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Hotel PMS",
+  "name": "Night Audit",
+  "naming_rule": "By fieldname",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Hotel Manager",
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Front Desk",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "report": 1,
+      "role": "Accountant"
+    }
+  ],
+  "sort_field": "business_date",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

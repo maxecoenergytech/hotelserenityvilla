@@ -1,0 +1,284 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import site from '../data/site.config.json';
+
+const featuredRooms = site.rooms.filter((r) => r.featured);
+---
+
+<BaseLayout title={`${site.property.name} — ${site.property.tagline}`}>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-forest-dark text-cream">
+    <div
+      class="absolute inset-0 opacity-20 pointer-events-none"
+      style="background-image: radial-gradient(circle at 20% 25%, #52B788 0%, transparent 45%), radial-gradient(circle at 80% 75%, #2D6A4F 0%, transparent 50%);"
+    ></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-forest-pale/90">
+          <span class="w-6 h-px bg-forest-mint"></span>
+          Est. {site.property.established} · {site.property.shortName}
+        </p>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] text-white">
+          {site.property.heroTitle}
+        </h1>
+        <p class="text-base sm:text-lg text-cream-warm/85 max-w-xl leading-relaxed">
+          {site.property.heroSubtitle}
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a
+            href="#enquire"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-forest-mint hover:bg-forest-pale text-forest-dark font-semibold text-sm shadow-md transition-colors"
+          >
+            Book / Enquire
+          </a>
+          <a
+            href="/restaurant"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-white/30 hover:border-white/60 text-white font-semibold text-sm transition-colors"
+          >
+            View Menu
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-white/15 bg-forest/70 backdrop-blur-sm p-6 sm:p-8 shadow-xl space-y-5">
+          <div class="aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-forest-light/60 via-forest to-forest-dark border border-white/10 relative">
+            <img
+              src="/images/hero.jpg"
+              alt={site.property.name}
+              class="w-full h-full object-cover"
+              loading="eager"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4">
+              <p class="font-serif text-lg text-white">{site.property.name}</p>
+              <p class="text-xs text-forest-pale/90 mt-0.5">{site.property.tagline}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4 text-xs text-cream-warm/90 pt-1">
+            <div>
+              <p class="uppercase tracking-wider text-forest-pale/70 font-semibold">Check-In / Out</p>
+              <p class="mt-0.5 font-medium">{site.contact.checkIn} / {site.contact.checkOut}</p>
+            </div>
+            <div>
+              <p class="uppercase tracking-wider text-forest-pale/70 font-semibold">Kitchen Hours</p>
+              <p class="mt-0.5 font-medium">7:00 AM – 11:00 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights Strip -->
+  <section class="border-b border-forest/10 dark:border-white/10 bg-cream-warm/60 dark:bg-cream-darkCard/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          site.highlights.map((item) => (
+            <a
+              href={item.href}
+              class="group rounded-xl p-5 bg-cream-card dark:bg-cream-darkCard border border-forest/10 dark:border-white/10 hover:border-forest/35 dark:hover:border-forest-mint/40 transition-all shadow-sm"
+            >
+              <h2 class="font-serif text-lg font-semibold text-forest dark:text-forest-mint group-hover:underline">
+                {item.title}
+              </h2>
+              <p class="mt-2 text-sm text-ink-muted dark:text-ink-lightMuted leading-relaxed">
+                {item.description}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Rooms -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-forest-light dark:text-forest-mint">
+          Accommodations
+        </p>
+        <h2 class="mt-1 font-serif text-3xl sm:text-4xl font-semibold text-ink dark:text-ink-light">
+          Featured Rooms &amp; Suites
+        </h2>
+      </div>
+      <a
+        href="/rooms"
+        class="text-sm font-semibold text-forest dark:text-forest-mint hover:underline inline-flex items-center gap-1"
+      >
+        Explore all rooms <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+      {
+        featuredRooms.map((room) => (
+          <article class="rounded-2xl overflow-hidden border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard shadow-sm flex flex-col">
+            <div class="aspect-[16/10] bg-gradient-to-br from-forest/15 via-cream-warm to-forest-light/20 dark:from-forest-dark dark:via-cream-dark dark:to-forest/40 flex items-center justify-center p-6 border-b border-forest/10 dark:border-white/10">
+              <div class="text-center">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-forest/10 dark:bg-forest-mint/15 text-forest dark:text-forest-mint mb-2">
+                  {room.category}
+                </span>
+                <p class="text-xs text-ink-muted dark:text-ink-lightMuted">
+                  {room.size} · {room.capacity}
+                </p>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="font-serif text-xl font-semibold text-ink dark:text-ink-light">
+                  {room.name}
+                </h3>
+                <p class="mt-2 text-sm text-ink-muted dark:text-ink-lightMuted leading-relaxed">
+                  {room.summary}
+                </p>
+              </div>
+              <div class="pt-4 border-t border-forest/10 dark:border-white/10 flex items-center justify-between">
+                <p class="text-sm font-semibold text-forest dark:text-forest-mint">
+                  from {room.currency} {room.rateFrom}
+                  <span class="text-xs font-normal text-ink-muted dark:text-ink-lightMuted"> / night</span>
+                </p>
+                <a
+                  href="/rooms"
+                  class="text-xs font-semibold uppercase tracking-wider text-forest dark:text-forest-mint hover:underline"
+                >
+                  Details &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Restaurant Teaser -->
+  <section class="bg-forest text-cream py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-forest-pale">
+          Dining at {site.property.name}
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">
+          {site.restaurant.name}
+        </h2>
+        <p class="text-base text-cream-warm/85 leading-relaxed max-w-xl">
+          {site.restaurant.tagline} Join us under the courtyard canopy for single-estate filter coffee at dawn, regional coastal plates at lunch, and wood-fired dinners by lantern light.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-4">
+          <a
+            href="/restaurant"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-forest-mint hover:bg-forest-pale text-forest-dark font-semibold text-sm transition-colors"
+          >
+            Full Menu &amp; Hours
+          </a>
+          <a
+            href="#enquire"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/30 hover:border-white/60 text-white font-semibold text-sm transition-colors"
+          >
+            Reserve a Table
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl bg-forest-dark/70 border border-white/15 p-6 space-y-4">
+          <h3 class="font-serif text-lg font-semibold text-forest-pale">Daily Service</h3>
+          <dl class="space-y-3 text-sm">
+            <div class="flex justify-between border-b border-white/10 pb-2">
+              <dt class="text-cream-warm/80">Breakfast</dt>
+              <dd class="font-medium text-white">{site.contact.restaurantHours.breakfast}</dd>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-2">
+              <dt class="text-cream-warm/80">Lunch</dt>
+              <dd class="font-medium text-white">{site.contact.restaurantHours.lunch}</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-cream-warm/80">Dinner</dt>
+              <dd class="font-medium text-white">{site.contact.restaurantHours.dinner}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guest Reviews -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-forest-light dark:text-forest-mint">
+        Guest Notes
+      </p>
+      <h2 class="mt-1 font-serif text-3xl sm:text-4xl font-semibold text-ink dark:text-ink-light">
+        Kind Words from Recent Stays
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {
+        site.reviews.map((review) => (
+          <blockquote class="rounded-2xl p-6 sm:p-7 border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard shadow-sm flex flex-col justify-between space-y-4">
+            <p class="text-sm text-ink-muted dark:text-ink-lightMuted leading-relaxed italic">
+              &ldquo;{review.quote}&rdquo;
+            </p>
+            <footer class="pt-3 border-t border-forest/10 dark:border-white/10">
+              <p class="text-sm font-semibold text-ink dark:text-ink-light">{review.author}</p>
+              <p class="text-xs text-ink-muted dark:text-ink-lightMuted">{review.source}</p>
+            </footer>
+          </blockquote>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Map / Contact + Enquiry Form -->
+  <section id="enquire" class="border-t border-forest/10 dark:border-white/10 bg-cream-warm/50 dark:bg-cream-darkCard/40 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-forest-light dark:text-forest-mint">
+            Visit Us
+          </p>
+          <h2 class="mt-1 font-serif text-3xl font-semibold text-ink dark:text-ink-light">
+            Location &amp; Concierge
+          </h2>
+        </div>
+
+        <div class="rounded-2xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-6 space-y-4 shadow-sm">
+          <div class="aspect-[16/9] rounded-xl bg-gradient-to-br from-forest/10 to-forest-light/20 dark:from-forest-dark dark:to-forest/30 border border-forest/10 dark:border-white/10 flex flex-col items-center justify-center p-4 text-center">
+            <svg class="w-8 h-8 text-forest dark:text-forest-mint mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <p class="text-sm font-semibold text-ink dark:text-ink-light">Indiranagar, Bengaluru</p>
+            <p class="text-xs text-ink-muted dark:text-ink-lightMuted mt-0.5">{site.contact.mapCoordinates}</p>
+          </div>
+
+          <div class="space-y-2.5 text-sm">
+            <p class="text-ink dark:text-ink-light font-medium">{site.contact.address}</p>
+            <p class="text-ink-muted dark:text-ink-lightMuted">
+              Phone: <a href={site.contact.phoneHref} class="text-forest dark:text-forest-mint font-medium hover:underline">{site.contact.phone}</a>
+            </p>
+            <p class="text-ink-muted dark:text-ink-lightMuted">
+              WhatsApp:{' '}
+              <a
+                href={`https://wa.me/${site.contact.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-forest dark:text-forest-mint font-medium hover:underline"
+              >
+                {site.contact.whatsappDisplay}
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <EnquiryForm heading="Book a Stay or Table" compact={true} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

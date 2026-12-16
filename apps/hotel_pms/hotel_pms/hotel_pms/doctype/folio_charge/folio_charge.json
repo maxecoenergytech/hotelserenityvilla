@@ -1,0 +1,176 @@
+{
+  "actions": [],
+  "autoname": "format:FC-{YYYY}-{#####}",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "folio",
+    "charge_type",
+    "description",
+    "quantity",
+    "rate",
+    "net_amount",
+    "tax_amount",
+    "total_amount",
+    "source_system",
+    "source_reference",
+    "idempotency_key",
+    "order_id",
+    "order_status",
+    "version",
+    "is_voided",
+    "voided_at",
+    "items_json"
+  ],
+  "fields": [
+    {
+      "fieldname": "folio",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Folio",
+      "options": "Folio",
+      "reqd": 1
+    },
+    {
+      "fieldname": "charge_type",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Charge Type",
+      "options": "Room\nRestaurant\nExtra\nAdvance\nDiscount",
+      "reqd": 1
+    },
+    {
+      "fieldname": "description",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Description",
+      "reqd": 1
+    },
+    {
+      "default": "1",
+      "fieldname": "quantity",
+      "fieldtype": "Float",
+      "label": "Quantity"
+    },
+    {
+      "default": "0",
+      "fieldname": "rate",
+      "fieldtype": "Currency",
+      "label": "Rate"
+    },
+    {
+      "default": "0",
+      "fieldname": "net_amount",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Net Amount",
+      "reqd": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "tax_amount",
+      "fieldtype": "Currency",
+      "label": "Tax Amount"
+    },
+    {
+      "default": "0",
+      "fieldname": "total_amount",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Total Amount",
+      "read_only": 1
+    },
+    {
+      "default": "hotel_pms",
+      "fieldname": "source_system",
+      "fieldtype": "Data",
+      "label": "Source System",
+      "read_only": 1
+    },
+    {
+      "fieldname": "source_reference",
+      "fieldtype": "Data",
+      "label": "Source Reference",
+      "read_only": 1
+    },
+    {
+      "fieldname": "idempotency_key",
+      "fieldtype": "Data",
+      "label": "Idempotency Key",
+      "read_only": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "order_id",
+      "fieldtype": "Data",
+      "label": "Order ID",
+      "read_only": 1
+    },
+    {
+      "fieldname": "order_status",
+      "fieldtype": "Select",
+      "label": "Order Status",
+      "options": "\nPlaced\nPreparing\nServed\nVoid",
+      "read_only": 1
+    },
+    {
+      "default": "1",
+      "fieldname": "version",
+      "fieldtype": "Int",
+      "label": "Version",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "is_voided",
+      "fieldtype": "Check",
+      "in_list_view": 1,
+      "label": "Is Voided"
+    },
+    {
+      "fieldname": "voided_at",
+      "fieldtype": "Datetime",
+      "label": "Voided At",
+      "read_only": 1
+    },
+    {
+      "fieldname": "items_json",
+      "fieldtype": "Code",
+      "label": "Items JSON",
+      "options": "JSON",
+      "read_only": 1
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Hotel PMS",
+  "name": "Folio Charge",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Hotel Manager",
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Front Desk",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "report": 1,
+      "role": "Accountant"
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

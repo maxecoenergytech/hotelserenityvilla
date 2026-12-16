@@ -1,0 +1,245 @@
+{
+  "property": {
+    "name": "The Banyan Grove",
+    "shortName": "Banyan Grove",
+    "tagline": "Quiet luxury, seasonal dining, and unhurried hospitality.",
+    "heroTitle": "A Sanctuary of Calm & Craft",
+    "heroSubtitle": "Boutique suites framed by century-old banyans, paired with a farm-to-table kitchen celebrating regional flavours.",
+    "established": "2018"
+  },
+  "contact": {
+    "address": "14 Grove Avenue, Indiranagar, Bengaluru 560038",
+    "phone": "+91 80 4123 8900",
+    "phoneHref": "tel:+918041238900",
+    "whatsappNumber": "918041238900",
+    "whatsappDisplay": "+91 80 4123 8900",
+    "email": "concierge@banyangrove.example.com",
+    "checkIn": "2:00 PM",
+    "checkOut": "11:00 AM",
+    "restaurantHours": {
+      "breakfast": "7:00 AM – 10:30 AM",
+      "lunch": "12:30 PM – 3:30 PM",
+      "dinner": "7:00 PM – 11:00 PM"
+    },
+    "mapCoordinates": "12.9716° N, 77.6412° E"
+  },
+  "portal": {
+    "baseUrl": "https://portal.yourhotel.com",
+    "enquiryWebFormUrl": "https://portal.yourhotel.com/enquiry",
+    "staffLoginUrl": "https://portal.yourhotel.com/login",
+    "managerDashboardUrl": "https://portal.yourhotel.com/app/executive-view",
+    "guestPortalUrl": "https://portal.yourhotel.com/guest",
+    "restaurantPosUrl": "https://portal.yourhotel.com/pos",
+    "reports": {
+      "overviewUrl": "https://portal.yourhotel.com/app/executive-view",
+      "occupancyUrl": "https://portal.yourhotel.com/app/query-report/Room%20Occupancy",
+      "revenueUrl": "https://portal.yourhotel.com/app/query-report/Daily%20Revenue%20Summary",
+      "restaurantSalesUrl": "https://portal.yourhotel.com/app/query-report/Restaurant%20Sales%20by%20Item",
+      "outstandingFoliosUrl": "https://portal.yourhotel.com/app/query-report/Outstanding%20Folios"
+    }
+  },
+  "highlights": [
+    {
+      "id": "rooms",
+      "title": "28 Boutique Rooms",
+      "description": "Sunlit timber-and-linen suites with private verandas overlooking the courtyard garden.",
+      "href": "/rooms"
+    },
+    {
+      "id": "restaurant",
+      "title": "Seasonal Kitchen",
+      "description": "All-day dining rooted in heirloom grains, coastal spices, and wood-fired classics.",
+      "href": "/restaurant"
+    },
+    {
+      "id": "events",
+      "title": "Courtyard Events",
+      "description": "Intimate boardrooms and an open-air pavilion for private dinners and gatherings.",
+      "href": "/contact"
+    },
+    {
+      "id": "location",
+      "title": "Tree-Lined Address",
+      "description": "Tucked into a quiet residential lane, minutes from galleries, cafés, and the metro.",
+      "href": "/contact"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "garden-classic",
+      "name": "Garden Classic Room",
+      "category": "Classic",
+      "rateFrom": "6,500",
+      "currency": "Rs.",
+      "size": "320 sq ft",
+      "capacity": "2 Guests",
+      "bed": "Queen Bed",
+      "featured": true,
+      "summary": "Warm teakwood interiors, handwoven cotton linens, and tall casement windows opening onto the herb garden.",
+      "amenities": ["Complimentary Breakfast", "High-Speed Wi-Fi", "Rain Shower", "Artisan Tea & Coffee Bar"]
+    },
+    {
+      "id": "courtyard-deluxe",
+      "name": "Courtyard Deluxe Suite",
+      "category": "Deluxe",
+      "rateFrom": "9,200",
+      "currency": "Rs.",
+      "size": "460 sq ft",
+      "capacity": "2–3 Guests",
+      "bed": "King Bed",
+      "featured": true,
+      "summary": "A generous corner suite featuring a private sit-out veranda, writing desk, and bespoke brass fixtures.",
+      "amenities": ["Private Veranda", "Complimentary Breakfast", "Soaking Tub & Rain Shower", "Evening Turndown"]
+    },
+    {
+      "id": "banyan-veranda",
+      "name": "Banyan Terrace Suite",
+      "category": "Signature",
+      "rateFrom": "13,800",
+      "currency": "Rs.",
+      "size": "640 sq ft",
+      "capacity": "3 Guests",
+      "bed": "King Bed + Daybed",
+      "featured": true,
+      "summary": "Our flagship upper-floor sanctuary with a wrap-around terrace beneath the banyan canopy and separate lounge.",
+      "amenities": ["Wrap-Around Terrace", "Separate Living Lounge", "Airport Transfer Included", "Late Checkout on Request"]
+    },
+    {
+      "id": "family-pavilion",
+      "name": "Family Pavilion Suite",
+      "category": "Family",
+      "rateFrom": "15,500",
+      "currency": "Rs.",
+      "size": "780 sq ft",
+      "capacity": "4 Guests",
+      "bed": "1 King + 2 Twin Beds",
+      "featured": false,
+      "summary": "Two interconnected bedrooms sharing a sunlit dining nook, designed for families or extended stays.",
+      "amenities": ["Two En-Suite Bathrooms", "Dining Nook", "Complimentary Breakfast for 4", "Board Games & Library Access"]
+    }
+  ],
+  "restaurant": {
+    "name": "The Veranda Kitchen",
+    "tagline": "Wood-fired warmth, coastal spice, and morning filter coffee.",
+    "categories": [
+      {
+        "name": "Small Plates & Starters",
+        "items": [
+          {
+            "name": "Charred Corn & Curry Leaf Tartlets",
+            "description": "Crisp millet shells, smoked sweet corn mousse, tempered mustard seeds.",
+            "price": "420",
+            "dietary": "Vegetarian"
+          },
+          {
+            "name": "Pepper-Crusted Malabar Prawns",
+            "description": "Pan-seared wild prawns, Tellicherry black pepper, flaky malabar parotta.",
+            "price": "680",
+            "dietary": "Signature"
+          },
+          {
+            "name": "Heirloom Tomato & Burrata Salad",
+            "description": "Roasted vine tomatoes, house-pulled burrata, basil oil, sourdough crisp.",
+            "price": "540",
+            "dietary": "Vegetarian"
+          }
+        ]
+      },
+      {
+        "name": "Mains from the Kitchen",
+        "items": [
+          {
+            "name": "Coorg Pork & Steamed Sannas",
+            "description": "Slow-braised spiced pork shoulder with dark vinegar reduction and rice cakes.",
+            "price": "860",
+            "dietary": "Chef's Special"
+          },
+          {
+            "name": "Jackfruit & Coconut Moilee",
+            "description": "Tender jackfruit simmered in first-press coconut milk, ginger juliennes, red matta rice.",
+            "price": "690",
+            "dietary": "Vegan"
+          },
+          {
+            "name": "Wood-Fired Herb Chicken",
+            "description": "Free-range half chicken, rosemary jus, charred baby potatoes, seasonal greens.",
+            "price": "820",
+            "dietary": "Gluten-Free"
+          }
+        ]
+      },
+      {
+        "name": "Desserts & Beverages",
+        "items": [
+          {
+            "name": "Single-Origin Dark Chocolate Torte",
+            "description": "70% Idukki cacao, salted jaggery caramel, vanilla bean gelato.",
+            "price": "460",
+            "dietary": "Vegetarian"
+          },
+          {
+            "name": "Cardamom & Pistachio Panna Cotta",
+            "description": "Silky cream infused with green cardamom, rosewater poached figs.",
+            "price": "410",
+            "dietary": "Gluten-Free"
+          },
+          {
+            "name": "Estate Filter Kaapi / Botanical Iced Tea",
+            "description": "Chikmagalur peaberry roast or house-brewed hibiscus and lemongrass infusion.",
+            "price": "240",
+            "dietary": "Vegan"
+          }
+        ]
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "quote": "Stepping through the gate feels like leaving the city behind. Our courtyard suite was spotless, quiet, and the morning filter coffee on the veranda is unforgettable.",
+      "author": "Ananya R.",
+      "source": "Weekend Stay Guest"
+    },
+    {
+      "quote": "We hosted a 16-person leadership dinner at The Veranda Kitchen. Every course arrived hot, thoughtfully paced, and full of character.",
+      "author": "Vikram & Meera S.",
+      "source": "Private Dining Guests"
+    },
+    {
+      "quote": "Warm staff who remember how you take your tea without ever being intrusive. Easily our favourite address in Bengaluru.",
+      "author": "David K.",
+      "source": "Business Traveller"
+    }
+  ],
+  "gallery": [
+    {
+      "title": "Banyan Terrace Suite",
+      "category": "Rooms",
+      "caption": "Handcrafted teak furniture and morning light through linen drapes."
+    },
+    {
+      "title": "The Veranda Kitchen",
+      "category": "Restaurant",
+      "caption": "Open-air courtyard seating framed by brass lanterns and palms."
+    },
+    {
+      "title": "Herb & Lotus Courtyard",
+      "category": "Grounds",
+      "caption": "Our central reflection pool and kitchen herb beds."
+    },
+    {
+      "title": "Evening Tasting Table",
+      "category": "Restaurant",
+      "caption": "Seasonal plates crafted for unhurried conversation."
+    },
+    {
+      "title": "Courtyard Deluxe Veranda",
+      "category": "Rooms",
+      "caption": "Private outdoor seating overlooking the banyan canopy."
+    },
+    {
+      "title": "The Pavilion Salon",
+      "category": "Events",
+      "caption": "Intimate gathering space for workshops and private celebrations."
+    }
+  ]
+}

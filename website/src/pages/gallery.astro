@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.config.json';
+---
+
+<BaseLayout
+  title={`Gallery — ${site.property.name}`}
+  description="A visual tour of our rooms, courtyard, and dining spaces."
+>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="max-w-2xl space-y-3 mb-12">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-forest-light dark:text-forest-mint">
+        Spaces &amp; Atmosphere
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-ink dark:text-ink-light">
+        Gallery
+      </h1>
+      <p class="text-base text-ink-muted dark:text-ink-lightMuted leading-relaxed">
+        Sunlit verandas, quiet garden corners, and evening table settings at {site.property.name}.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      {
+        site.gallery.map((photo, index) => (
+          <figure class="rounded-2xl overflow-hidden border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard shadow-sm flex flex-col">
+            <div
+              class={`aspect-[4/3] p-6 flex flex-col justify-between border-b border-forest/10 dark:border-white/10 ${
+                index % 2 === 0
+                  ? 'bg-gradient-to-br from-forest/20 via-cream-warm to-forest-light/25 dark:from-forest-dark dark:via-cream-dark dark:to-forest/40'
+                  : 'bg-gradient-to-tr from-forest-light/20 via-cream-warm to-forest/15 dark:from-cream-dark dark:via-forest-dark dark:to-forest-light/30'
+              }`}
+            >
+              <span class="self-start px-3 py-1 rounded-full text-xs font-semibold bg-forest/90 text-white">
+                {photo.category}
+              </span>
+              <p class="font-serif text-xl text-forest dark:text-forest-pale">
+                {photo.title}
+              </p>
+            </div>
+            <figcaption class="p-5 text-sm text-ink-muted dark:text-ink-lightMuted leading-relaxed">
+              {photo.caption}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

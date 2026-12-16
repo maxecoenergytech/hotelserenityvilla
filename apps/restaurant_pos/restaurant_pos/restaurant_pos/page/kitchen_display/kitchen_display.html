@@ -1,0 +1,58 @@
+<div class="kds-page">
+  <header class="kds-header">
+    <div class="kds-header-left">
+      <h2 class="kds-title">Kitchen Display System</h2>
+      <span id="kds-live-indicator" class="kds-live-pill">
+        <span class="kds-live-dot"></span>
+        Live
+      </span>
+    </div>
+
+    <div class="kds-controls">
+      <div class="kds-control-group">
+        <label for="kds-station-filter" class="kds-label">Station</label>
+        <select id="kds-station-filter" class="kds-select" aria-label="Filter by Kitchen Station">
+          <option value="All">All Stations</option>
+        </select>
+      </div>
+
+      <button type="button" id="kds-refresh-btn" class="kds-btn kds-btn-ghost">
+        Refresh Now
+      </button>
+    </div>
+  </header>
+
+  <main class="kds-board" aria-label="Kitchen Order Tickets Board">
+    <section class="kds-column" data-status="New" aria-label="New KOTs">
+      <div class="kds-column-header kds-col-new">
+        <h3 class="kds-column-title">New</h3>
+        <span class="kds-count-badge" data-count-for="New">0</span>
+      </div>
+      <div class="kds-card-list" data-list-for="New"></div>
+    </section>
+
+    <section class="kds-column" data-status="Preparing" aria-label="Preparing KOTs">
+      <div class="kds-column-header kds-col-preparing">
+        <h3 class="kds-column-title">Preparing</h3>
+        <span class="kds-count-badge" data-count-for="Preparing">0</span>
+      </div>
+      <div class="kds-card-list" data-list-for="Preparing"></div>
+    </section>
+
+    <section class="kds-column" data-status="Ready" aria-label="Ready KOTs">
+      <div class="kds-column-header kds-col-ready">
+        <h3 class="kds-column-title">Ready</h3>
+        <span class="kds-count-badge" data-count-for="Ready">0</span>
+      </div>
+      <div class="kds-card-list" data-list-for="Ready"></div>
+    </section>
+
+    <section class="kds-column" data-status="Served" aria-label="Served KOTs">
+      <div class="kds-column-header kds-col-served">
+        <h3 class="kds-column-title">Served</h3>
+        <span class="kds-count-badge" data-count-for="Served">0</span>
+      </div>
+      <div class="kds-card-list" data-list-for="Served"></div>
+    </section>
+  </main>
+</div>

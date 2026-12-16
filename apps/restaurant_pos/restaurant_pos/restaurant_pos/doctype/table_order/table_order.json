@@ -1,0 +1,198 @@
+{
+  "actions": [],
+  "autoname": "naming_series:",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "outlet",
+    "order_type",
+    "table",
+    "room_number",
+    "guest_name",
+    "status",
+    "payment_mode",
+    "order_time",
+    "items",
+    "net_total",
+    "tax_total",
+    "grand_total",
+    "hotel_sync_status",
+    "idempotency_key",
+    "sync_version",
+    "folio_charge_id",
+    "split_from_order",
+    "notes"
+  ],
+  "fields": [
+    {
+      "default": "ORD-.YYYY.-.#####",
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Series",
+      "options": "ORD-.YYYY.-.#####",
+      "reqd": 1
+    },
+    {
+      "fieldname": "outlet",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Outlet",
+      "options": "Restaurant Outlet",
+      "reqd": 1
+    },
+    {
+      "default": "Dine-in",
+      "fieldname": "order_type",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Order Type",
+      "options": "Dine-in\nTakeaway\nRoom",
+      "reqd": 1
+    },
+    {
+      "depends_on": "eval:doc.order_type=='Dine-in'",
+      "fieldname": "table",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Table",
+      "options": "Restaurant Table"
+    },
+    {
+      "depends_on": "eval:doc.order_type=='Room'",
+      "fieldname": "room_number",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Room Number"
+    },
+    {
+      "depends_on": "eval:doc.order_type=='Room'",
+      "fieldname": "guest_name",
+      "fieldtype": "Data",
+      "label": "Guest Display Name",
+      "read_only": 1
+    },
+    {
+      "default": "Draft",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Draft\nPlaced\nPreparing\nReady\nServed\nPaid\nVoid",
+      "reqd": 1
+    },
+    {
+      "fieldname": "payment_mode",
+      "fieldtype": "Select",
+      "label": "Payment Mode",
+      "options": "\nCash\nCard\nUPI\nRoom Charge"
+    },
+    {
+      "fieldname": "order_time",
+      "fieldtype": "Datetime",
+      "label": "Order Time"
+    },
+    {
+      "fieldname": "items",
+      "fieldtype": "Table",
+      "label": "Order Items",
+      "options": "Order Item",
+      "reqd": 1
+    },
+    {
+      "fieldname": "net_total",
+      "fieldtype": "Currency",
+      "label": "Net Total",
+      "read_only": 1
+    },
+    {
+      "fieldname": "tax_total",
+      "fieldtype": "Currency",
+      "label": "Tax Total",
+      "read_only": 1
+    },
+    {
+      "fieldname": "grand_total",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Grand Total",
+      "read_only": 1
+    },
+    {
+      "default": "Not Applicable",
+      "fieldname": "hotel_sync_status",
+      "fieldtype": "Select",
+      "label": "Hotel Sync Status",
+      "options": "Not Applicable\nPending\nSynced\nFailed\nVoided",
+      "read_only": 1
+    },
+    {
+      "fieldname": "idempotency_key",
+      "fieldtype": "Data",
+      "label": "Idempotency Key",
+      "read_only": 1,
+      "unique": 1
+    },
+    {
+      "default": "1",
+      "fieldname": "sync_version",
+      "fieldtype": "Int",
+      "label": "Sync Version",
+      "read_only": 1
+    },
+    {
+      "fieldname": "folio_charge_id",
+      "fieldtype": "Data",
+      "label": "Folio Charge ID",
+      "read_only": 1
+    },
+    {
+      "fieldname": "split_from_order",
+      "fieldtype": "Link",
+      "label": "Split From Order",
+      "options": "Table Order",
+      "read_only": 1
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Small Text",
+      "label": "Notes"
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Restaurant POS",
+  "name": "Table Order",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Restaurant Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Waiter",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Kitchen Staff",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

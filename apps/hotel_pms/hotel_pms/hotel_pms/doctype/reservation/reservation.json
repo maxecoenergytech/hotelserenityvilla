@@ -1,0 +1,189 @@
+{
+  "actions": [],
+  "autoname": "format:RES-{YYYY}-{#####}",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "guest",
+    "traveller_name",
+    "booked_by",
+    "room_type",
+    "room",
+    "check_in_date",
+    "check_out_date",
+    "status",
+    "adults",
+    "children",
+    "booking_source",
+    "booking_partner",
+    "salesperson",
+    "external_reference",
+    "applied_discount_rate",
+    "applied_commission_rate",
+    "applied_rule_snapshot",
+    "advance_amount",
+    "workflow_state"
+  ],
+  "fields": [
+    {
+      "fieldname": "guest",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Guest",
+      "options": "Customer",
+      "reqd": 1
+    },
+    {
+      "fieldname": "traveller_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Traveller Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "booked_by",
+      "fieldtype": "Data",
+      "label": "Booked By"
+    },
+    {
+      "fieldname": "room_type",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Room Type",
+      "options": "Room Type",
+      "reqd": 1
+    },
+    {
+      "fieldname": "room",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Room",
+      "options": "Room"
+    },
+    {
+      "fieldname": "check_in_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Check-in Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "check_out_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Check-out Date",
+      "reqd": 1
+    },
+    {
+      "default": "Draft",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Draft\nConfirmed\nChecked In\nChecked Out\nCancelled\nNo Show",
+      "reqd": 1
+    },
+    {
+      "default": "1",
+      "fieldname": "adults",
+      "fieldtype": "Int",
+      "label": "Adults"
+    },
+    {
+      "default": "0",
+      "fieldname": "children",
+      "fieldtype": "Int",
+      "label": "Children"
+    },
+    {
+      "fieldname": "booking_source",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Booking Source",
+      "options": "Booking Source",
+      "reqd": 1
+    },
+    {
+      "fieldname": "booking_partner",
+      "fieldtype": "Link",
+      "label": "Booking Partner",
+      "options": "Sales Partner"
+    },
+    {
+      "fieldname": "salesperson",
+      "fieldtype": "Link",
+      "label": "Salesperson",
+      "options": "Sales Person"
+    },
+    {
+      "fieldname": "external_reference",
+      "fieldtype": "Data",
+      "label": "External Reference"
+    },
+    {
+      "default": "0",
+      "fieldname": "applied_discount_rate",
+      "fieldtype": "Percent",
+      "label": "Applied Discount Rate (%)",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "applied_commission_rate",
+      "fieldtype": "Percent",
+      "label": "Applied Commission Rate (%)",
+      "read_only": 1
+    },
+    {
+      "fieldname": "applied_rule_snapshot",
+      "fieldtype": "Code",
+      "label": "Applied Rule Snapshot",
+      "options": "JSON",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "advance_amount",
+      "fieldtype": "Currency",
+      "label": "Advance Amount"
+    },
+    {
+      "fieldname": "workflow_state",
+      "fieldtype": "Data",
+      "hidden": 1,
+      "label": "Workflow State"
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Hotel PMS",
+  "name": "Reservation",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Hotel Manager",
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Front Desk",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "report": 1,
+      "role": "Accountant"
+    }
+  ],
+  "sort_field": "check_in_date",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

@@ -1,0 +1,11 @@
+# Example Cloudflare Tunnel ingress rules (no inbound router ports needed)
+tunnel: <TUNNEL_UUID>
+credentials-file: /etc/cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  - hostname: portal.yourhotel.com
+    service: http://127.0.0.1:8080
+    originRequest:
+      noTLSVerify: false
+  # Block direct public access to server admin/metrics tools
+  - service: http_status:404

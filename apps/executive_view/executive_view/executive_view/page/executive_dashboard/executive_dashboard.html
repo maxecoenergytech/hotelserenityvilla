@@ -1,0 +1,224 @@
+<div class="exec-dashboard" role="region" aria-label="Executive Dashboard">
+	<div class="exec-readonly-banner" role="status" aria-live="polite">
+		<span class="exec-readonly-badge">READ-ONLY</span>
+		<span class="exec-readonly-text">
+			Executive View aggregates live figures from Hotel, Restaurant, Accounts, and HRMS. No data is entered or edited here.
+		</span>
+	</div>
+
+	<section class="exec-controls-bar" aria-label="Date Range Controls">
+		<div class="exec-date-inputs">
+			<label class="exec-field">
+				<span class="exec-field-label">From</span>
+				<input type="date" id="exec-start-date" class="form-control input-sm" />
+			</label>
+			<label class="exec-field">
+				<span class="exec-field-label">To</span>
+				<input type="date" id="exec-end-date" class="form-control input-sm" />
+			</label>
+		</div>
+		<div class="exec-quick-ranges" role="group" aria-label="Quick Date Presets">
+			<button type="button" class="btn btn-default btn-sm exec-preset-btn active" data-preset="today">Today</button>
+			<button type="button" class="btn btn-default btn-sm exec-preset-btn" data-preset="month">This Month</button>
+			<button type="button" class="btn btn-primary btn-sm exec-refresh-btn" id="exec-refresh-btn">Refresh</button>
+		</div>
+	</section>
+
+	<div id="exec-error-state" class="exec-error-banner hidden" role="alert"></div>
+
+	<!-- Primary KPI Number Cards -->
+	<section class="exec-kpi-grid" aria-label="Key Performance Indicators">
+		<article class="exec-card exec-card-accent" data-metric="room_revenue">
+			<header class="exec-card-header">
+				<h3 class="exec-card-title">Revenue (Today / Period)</h3>
+				<span class="exec-card-tag" id="exec-period-label">Today</span>
+			</header>
+			<div class="exec-kpi-value" id="kpi-total-revenue">--</div>
+			<div class="exec-split-row">
+				<div class="exec-split-item">
+					<span class="exec-split-label">Room Revenue</span>
+					<strong class="exec-split-val" id="kpi-room-revenue">--</strong>
+					<small class="exec-split-pct" id="kpi-room-share">0%</small>
+				</div>
+				<div class="exec-split-item">
+					<span class="exec-split-label">Restaurant Revenue</span>
+					<strong class="exec-split-val" id="kpi-restaurant-revenue">--</strong>
+					<small class="exec-split-pct" id="kpi-restaurant-share">0%</small>
+				</div>
+			</div>
+			<div class="exec-month-subrow">
+				<span>Month-to-Date: <strong id="kpi-mtd-total">--</strong></span>
+				<span>(Room: <span id="kpi-mtd-room">--</span> | Rest: <span id="kpi-mtd-restaurant">--</span>)</span>
+			</div>
+			<footer class="exec-card-footer">
+				<button type="button" class="exec-drilldown-btn" data-metric="room_revenue">Hotel Revenue &rarr;</button>
+				<button type="button" class="exec-drilldown-btn" data-metric="restaurant_revenue">Restaurant Sales &rarr;</button>
+			</footer>
+		</article>
+
+		<article class="exec-card" data-metric="occupancy">
+			<header class="exec-card-header">
+				<h3 class="exec-card-title">Occupancy</h3>
+				<span class="exec-card-tag">Hotel</span>
+			</header>
+			<div class="exec-kpi-value" id="kpi-occupancy-pct">--%</div>
+			<p class="exec-kpi-sub" id="kpi-occupancy-rooms">0 / 0 rooms occupied</p>
+			<footer class="exec-card-footer">
+				<button type="button" class="exec-drilldown-btn" data-metric="occupancy">Occupancy &amp; Room Status &rarr;</button>
+			</footer>
+		</article>
+
+		<article class="exec-card" data-metric="arrivals">
+			<header class="exec-card-header">
+				<h3 class="exec-card-title">Arrivals &amp; Departures</h3>
+				<span class="exec-card-tag">Front Desk</span>
+			</header>
+			<div class="exec-split-row">
+				<div class="exec-split-item">
+					<span class="exec-split-label">Arrivals</span>
+					<strong class="exec-kpi-value-sm" id="kpi-arrivals">0</strong>
+				</div>
+				<div class="exec-split-item">
+					<span class="exec-split-label">Departures</span>
+					<strong class="exec-kpi-value-sm" id="kpi-departures">0</strong>
+				</div>
+				<div class="exec-split-item">
+					<span class="exec-split-label">In-House</span>
+					<strong class="exec-kpi-value-sm" id="kpi-in-house">0</strong>
+				</div>
+			</div>
+			<footer class="exec-card-footer">
+				<button type="button" class="exec-drilldown-btn" data-metric="arrivals">Arrivals &amp; Departures &rarr;</button>
+			</footer>
+		</article>
+
+		<article class="exec-card" data-metric="outstanding_folios">
+			<header class="exec-card-header">
+				<h3 class="exec-card-title">Outstanding Folios</h3>
+				<span class="exec-card-tag">Receivables</span>
+			</header>
+			<div class="exec-kpi-value" id="kpi-outstanding-amount">--</div>
+			<p class="exec-kpi-sub" id="kpi-outstanding-count">0 open folios</p>
+			<footer class="exec-card-footer">
+				<button type="button" class="exec-drilldown-btn" data-metric="outstanding_folios">View Outstanding Folios &rarr;</button>
+			</footer>
+		</article>
+	</section>
+
+	<!-- Detail Panels -->
+	<section class="exec-detail-grid" aria-label="Operational and Financial Details">
+		<!-- 7-Day Stacked Revenue Chart (Rooms vs Restaurant) -->
+		<article class="exec-card exec-panel exec-panel-wide">
+			<header class="exec-card-header">
+				<h3 class="exec-card-title">7-Day Revenue (Rooms vs Restaurant)</h3>
+				<div class="exec-chart-legend" aria-label="Chart Legend">
+					<span class="exec-legend-item"><span class="exec-legend-swatch exec-swatch-rooms"></span>Rooms</span>
+					<span class="exec-legend-item"><span class="exec-legend-swatch exec-swatch-restaurant"></span>Restaurant</span>
+				</div>
+			</header>
+			<div class="exec-stacked-chart" id="exec-weekly-revenue-chart" role="img" aria-label="7-day stacked bar chart for Rooms and Restaurant revenue">
+				<p class="exec-empty-cell">Loading weekly revenue...</p>
+			</div>
+		</article>
+
+		<!-- Top Restaurant Items -->
+		<article class="exec-card exec-panel">
+			<header class="exec-card-header">
+				<h3 class="exec-card-title">Top Restaurant Items</h3>
+				<span class="exec-card-tag" id="kpi-bills-total">0 bills</span>
+			</header>
+			<div class="exec-food-cost-row" id="exec-food-cost-row">
+				<span class="exec-food-cost-label">Food cost %: <strong id="kpi-food-cost-pct">0.0%</strong></span>
+				<span class="exec-food-cost-target">Target: <strong id="kpi-food-cost-target">30.0%</strong></span>
+				<span class="exec-food-cost-badge hidden" id="kpi-food-cost-alert">Above Target</span>
+			</div>
+			<div class="exec-bills-breakdown" id="kpi-bills-breakdown"></div>
+			<div class="exec-table-wrap">
+				<table class="exec-table" aria-label="Top Selling Restaurant Items">
+					<thead>
+						<tr>
+							<th>Item</th>
+							<th class="text-right">Qty</th>
+							<th class="text-right">Revenue</th>
+						</tr>
+					</thead>
+					<tbody id="exec-top-items-body">
+						<tr>
+							<td colspan="3" class="exec-empty-cell">Loading items...</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<footer class="exec-card-footer">
+				<button type="button" class="exec-drilldown-btn" data-metric="top_selling_items">Item-wise Sales &rarr;</button>
+			</footer>
+		</article>
+
+		<!-- Accounts & GST Summary -->
+		<article class="exec-card exec-panel">
+			<header class="exec-card-header">
+				<h3 class="exec-card-title">Accounts &amp; GST Summary</h3>
+				<span class="exec-card-tag">Ledger</span>
+			</header>
+			<div class="exec-metrics-list">
+				<div class="exec-metric-row">
+					<span>Money Received</span>
+					<strong id="kpi-money-received">--</strong>
+				</div>
+				<div class="exec-metric-row">
+					<span>Payables</span>
+					<strong id="kpi-payables">--</strong>
+				</div>
+				<div class="exec-metric-row exec-metric-divider">
+					<span>Total GST</span>
+					<strong id="kpi-gst-total">--</strong>
+				</div>
+				<div class="exec-gst-subgrid">
+					<div>CGST: <strong id="kpi-gst-cgst">--</strong></div>
+					<div>SGST: <strong id="kpi-gst-sgst">--</strong></div>
+					<div>IGST: <strong id="kpi-gst-igst">--</strong></div>
+				</div>
+			</div>
+			<footer class="exec-card-footer">
+				<button type="button" class="exec-drilldown-btn" data-metric="money_received">Payments &rarr;</button>
+				<button type="button" class="exec-drilldown-btn" data-metric="payables">Payables &rarr;</button>
+				<button type="button" class="exec-drilldown-btn" data-metric="gst_summary">GST Summary &rarr;</button>
+			</footer>
+		</article>
+
+		<!-- Staff Today & Cost by Profit Centre -->
+		<article class="exec-card exec-panel">
+			<header class="exec-card-header">
+				<h3 class="exec-card-title">Staff Today &amp; Cost by Profit Centre</h3>
+				<span class="exec-card-tag">HRMS</span>
+			</header>
+			<div class="exec-profit-centres" id="exec-staff-centres">
+				<div class="exec-centre-box" data-centre="Hotel">
+					<div class="exec-centre-title">Hotel</div>
+					<div class="exec-centre-stats" id="staff-hotel-stats">--</div>
+					<div class="exec-centre-cost" id="staff-hotel-cost">Cost: --</div>
+				</div>
+				<div class="exec-centre-box" data-centre="Restaurant">
+					<div class="exec-centre-title">Restaurant</div>
+					<div class="exec-centre-stats" id="staff-restaurant-stats">--</div>
+					<div class="exec-centre-cost" id="staff-restaurant-cost">Cost: --</div>
+				</div>
+			</div>
+			<footer class="exec-card-footer">
+				<button type="button" class="exec-drilldown-btn" data-metric="staff_attendance">Attendance &rarr;</button>
+				<button type="button" class="exec-drilldown-btn" data-metric="staff_cost">Salary Register &rarr;</button>
+			</footer>
+		</article>
+
+		<!-- Alerts -->
+		<article class="exec-card exec-panel">
+			<header class="exec-card-header">
+				<h3 class="exec-card-title">Operational Alerts</h3>
+				<span class="exec-card-tag" id="exec-alerts-count">0 alerts</span>
+			</header>
+			<ul class="exec-alerts-list" id="exec-alerts-list" aria-live="polite">
+				<li class="exec-alert-item exec-alert-ok">No active alerts for the selected period.</li>
+			</ul>
+		</article>
+	</section>
+</div>

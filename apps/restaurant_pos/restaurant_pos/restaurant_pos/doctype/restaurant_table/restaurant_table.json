@@ -1,0 +1,89 @@
+{
+  "actions": [],
+  "autoname": "format:{outlet}-{table_number}",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "table_number",
+    "outlet",
+    "area",
+    "capacity",
+    "status",
+    "current_order"
+  ],
+  "fields": [
+    {
+      "fieldname": "table_number",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Table Number",
+      "reqd": 1
+    },
+    {
+      "fieldname": "outlet",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Outlet",
+      "options": "Restaurant Outlet",
+      "reqd": 1
+    },
+    {
+      "fieldname": "area",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Area"
+    },
+    {
+      "default": "4",
+      "fieldname": "capacity",
+      "fieldtype": "Int",
+      "label": "Capacity"
+    },
+    {
+      "default": "Available",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Available\nOccupied\nReserved\nOut of Service",
+      "reqd": 1
+    },
+    {
+      "fieldname": "current_order",
+      "fieldtype": "Link",
+      "label": "Current Order",
+      "options": "Table Order",
+      "read_only": 1
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Restaurant POS",
+  "name": "Restaurant Table",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Restaurant Manager",
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "role": "Waiter",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Kitchen Staff"
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

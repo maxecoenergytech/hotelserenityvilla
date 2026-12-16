@@ -1,0 +1,77 @@
+{
+  "actions": [],
+  "autoname": "field:room_number",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "room_number",
+    "room_type",
+    "floor",
+    "status"
+  ],
+  "fields": [
+    {
+      "fieldname": "room_number",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Room Number",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "room_type",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Room Type",
+      "options": "Room Type",
+      "reqd": 1
+    },
+    {
+      "fieldname": "floor",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Floor"
+    },
+    {
+      "default": "Available",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Available\nOccupied\nDirty\nCleaning\nOut of Order",
+      "reqd": 1
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Hotel PMS",
+  "name": "Room",
+  "naming_rule": "By fieldname",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Hotel Manager",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "report": 1,
+      "role": "Front Desk",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Housekeeping",
+      "write": 1
+    }
+  ],
+  "sort_field": "room_number",
+  "sort_order": "ASC",
+  "track_changes": 1
+}

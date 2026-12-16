@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.config.json';
+
+const reportLinks = [
+  {
+    title: 'Executive View & KPIs',
+    metric: 'Occupancy % · Revenue Today · Open Orders · Arrivals',
+    description: 'Combined hotel and restaurant daily snapshot for owners and managers.',
+    href: site.portal.reports.overviewUrl,
+  },
+  {
+    title: 'Room Occupancy & Status',
+    metric: 'Arrivals · Departures · Housekeeping Status',
+    description: 'Live room inventory, check-in schedule, and occupancy trends by date range.',
+    href: site.portal.reports.occupancyUrl,
+  },
+  {
+    title: 'Daily Revenue & Folios',
+    metric: 'Room Revenue · Outstanding Folios · Tax Summary',
+    description: 'Audited revenue breakdown and unsettled guest folios.',
+    href: site.portal.reports.revenueUrl,
+  },
+  {
+    title: 'Restaurant Sales by Item',
+    metric: 'Kitchen & Bar · Top Items · Room-Posted Charges',
+    description: 'Menu item performance, covers, and POS settlement totals.',
+    href: site.portal.reports.restaurantSalesUrl,
+  },
+];
+---
+
+<BaseLayout
+  title={`Reports (Portal) — ${site.property.name}`}
+  description="Authenticated operational and financial reports are hosted securely on the portal domain."
+>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
+    <div class="max-w-3xl space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-forest-light dark:text-forest-mint">
+        Authorised Users Only
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-ink dark:text-ink-light">
+        Reports &amp; Executive View
+      </h1>
+      <p class="text-base text-ink-muted dark:text-ink-lightMuted leading-relaxed">
+        Per our security architecture, <strong class="font-semibold text-ink dark:text-ink-light">no business, financial, or guest data is stored on or served from this static GitHub Pages website</strong>. All authenticated reports open directly on the portal domain.
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-forest/20 dark:border-forest-mint/30 bg-forest/5 dark:bg-forest-dark/40 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-sm font-semibold text-forest dark:text-forest-mint">
+          Architecture Decision D6: Portal-Hosted Reporting
+        </p>
+        <p class="text-xs sm:text-sm text-ink-muted dark:text-ink-lightMuted">
+          Reporting stays inside <span class="font-mono">{site.portal.baseUrl}</span> to avoid cross-site login, cookie, and token exposure on public static hosting.
+        </p>
+      </div>
+      <a
+        href={site.portal.reports.overviewUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-forest hover:bg-forest-light text-white text-sm font-semibold transition-colors"
+      >
+        Open Full Reports in Portal &#8599;
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {
+        reportLinks.map((report) => (
+          <a
+            href={report.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group rounded-2xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-6 shadow-sm hover:border-forest dark:hover:border-forest-mint transition-all flex flex-col justify-between space-y-4"
+          >
+            <div class="space-y-2">
+              <p class="text-xs font-semibold uppercase tracking-wider text-forest-light dark:text-forest-mint">
+                {report.metric}
+              </p>
+              <h2 class="font-serif text-2xl font-semibold text-ink dark:text-ink-light group-hover:text-forest dark:group-hover:text-forest-mint transition-colors">
+                {report.title}
+              </h2>
+              <p class="text-sm text-ink-muted dark:text-ink-lightMuted leading-relaxed">
+                {report.description}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-forest/10 dark:border-white/10 flex items-center justify-between text-sm font-semibold text-forest dark:text-forest-mint">
+              <span>View on Portal</span>
+              <span aria-hidden="true">&#8599;</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

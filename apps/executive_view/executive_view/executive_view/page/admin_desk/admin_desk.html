@@ -1,0 +1,96 @@
+<div class="admin-desk" role="region" aria-label="Administrative Desk">
+	<header class="admin-desk-header">
+		<div class="admin-desk-title-group">
+			<span class="admin-desk-badge">OPERATIONS</span>
+			<span class="admin-desk-subtitle">Daily front desk, restaurant, approvals, and system health overview</span>
+		</div>
+		<div class="admin-desk-actions" role="group" aria-label="Quick Actions">
+			<button type="button" class="btn btn-default btn-sm admin-quick-action" data-action="users_roles">Users and roles</button>
+			<button type="button" class="btn btn-default btn-sm admin-quick-action" data-action="rates_menu">Rates and menu</button>
+			<button type="button" class="btn btn-default btn-sm admin-quick-action" data-action="reports">Reports</button>
+			<button type="button" class="btn btn-primary btn-sm admin-refresh-btn" id="admin-refresh-btn">Refresh</button>
+		</div>
+	</header>
+
+	<div id="admin-error-state" class="admin-error-banner hidden" role="alert"></div>
+
+	<!-- 4 KPI Cards -->
+	<section class="admin-kpi-grid" aria-label="Administrative KPIs">
+		<article class="admin-card admin-card-accent">
+			<header class="admin-card-header">
+				<h3 class="admin-card-title">Arrivals today</h3>
+				<span class="admin-card-tag">Hotel</span>
+			</header>
+			<div class="admin-kpi-value" id="admin-kpi-arrivals">0</div>
+			<p class="admin-kpi-sub">Scheduled check-ins for today</p>
+		</article>
+
+		<article class="admin-card">
+			<header class="admin-card-header">
+				<h3 class="admin-card-title">Departures today</h3>
+				<span class="admin-card-tag">Hotel</span>
+			</header>
+			<div class="admin-kpi-value" id="admin-kpi-departures">0</div>
+			<p class="admin-kpi-sub">Scheduled check-outs for today</p>
+		</article>
+
+		<article class="admin-card">
+			<header class="admin-card-header">
+				<h3 class="admin-card-title">Open restaurant orders</h3>
+				<span class="admin-card-tag">Restaurant</span>
+			</header>
+			<div class="admin-kpi-value" id="admin-kpi-open-orders">0</div>
+			<p class="admin-kpi-sub">Active kitchen &amp; table orders</p>
+		</article>
+
+		<article class="admin-card">
+			<header class="admin-card-header">
+				<h3 class="admin-card-title">Rooms out of order</h3>
+				<span class="admin-card-tag">Maintenance</span>
+			</header>
+			<div class="admin-kpi-value" id="admin-kpi-ooo-rooms">0</div>
+			<p class="admin-kpi-sub">Rooms blocked for repair or cleaning</p>
+		</article>
+	</section>
+
+	<!-- Panels: Waiting for approval & Alerts -->
+	<section class="admin-panels-grid" aria-label="Approvals and Alerts">
+		<article class="admin-card admin-panel">
+			<header class="admin-card-header">
+				<h3 class="admin-card-title">Waiting for approval</h3>
+				<span class="admin-card-tag" id="admin-approvals-count">0 pending</span>
+			</header>
+			<div class="admin-approvals-list" id="admin-approvals-list" aria-live="polite">
+				<p class="admin-empty-text">No pending approvals.</p>
+			</div>
+		</article>
+
+		<article class="admin-card admin-panel">
+			<header class="admin-card-header">
+				<h3 class="admin-card-title">Alerts</h3>
+				<span class="admin-card-tag" id="admin-alerts-count">0 alerts</span>
+			</header>
+			<div class="admin-alerts-sections" id="admin-alerts-panel" aria-live="polite">
+				<div class="admin-alert-group">
+					<h4 class="admin-alert-group-title">Low stock</h4>
+					<ul class="admin-alerts-list" id="admin-low-stock-list">
+						<li class="admin-alert-item admin-alert-ok">All stock levels normal.</li>
+					</ul>
+				</div>
+				<div class="admin-alert-group">
+					<h4 class="admin-alert-group-title">Absent staff</h4>
+					<ul class="admin-alerts-list" id="admin-absent-staff-list">
+						<li class="admin-alert-item admin-alert-ok">No unscheduled staff absences.</li>
+					</ul>
+				</div>
+				<div class="admin-alert-group">
+					<h4 class="admin-alert-group-title">Nightly backup status</h4>
+					<div class="admin-backup-status" id="admin-backup-status">
+						<span class="admin-backup-pill admin-backup-ok">OK</span>
+						<span class="admin-backup-msg">Nightly backup completed.</span>
+					</div>
+				</div>
+			</div>
+		</article>
+	</section>
+</div>

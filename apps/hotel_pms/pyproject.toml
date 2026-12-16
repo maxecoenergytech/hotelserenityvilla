@@ -1,0 +1,17 @@
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "hotel_pms"
+version = "0.1.0"
+description = "Hotel Property Management System for Frappe and ERPNext"
+requires-python = ">=3.11"
+readme = "README.md"
+authors = [
+    { name = "Hospitality ERP Team" }
+]
+dependencies = []
+
+[tool.flit.module]
+name = "hotel_pms"

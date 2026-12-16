@@ -1,0 +1,124 @@
+{
+  "actions": [],
+  "autoname": "format:GID-{YYYY}-{#####}",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "guest_stay",
+    "guest",
+    "id_type",
+    "id_number_encrypted",
+    "last_4_digits",
+    "front_image",
+    "back_image",
+    "expiry_date",
+    "verified_by",
+    "retention_date",
+    "view_access_log"
+  ],
+  "fields": [
+    {
+      "fieldname": "guest_stay",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Guest Stay",
+      "options": "Guest Stay",
+      "reqd": 1
+    },
+    {
+      "fieldname": "guest",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Guest",
+      "options": "Customer",
+      "reqd": 1
+    },
+    {
+      "fieldname": "id_type",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "ID Type",
+      "options": "Passport\nAadhaar\nDriving License\nVoter ID\nOther",
+      "reqd": 1
+    },
+    {
+      "fieldname": "id_number_encrypted",
+      "fieldtype": "Password",
+      "label": "Encrypted ID Number",
+      "reqd": 1
+    },
+    {
+      "fieldname": "last_4_digits",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Last 4 Digits",
+      "length": 4,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "front_image",
+      "fieldtype": "Attach Image",
+      "label": "Front Image (Private)",
+      "make_attachment_public": 0
+    },
+    {
+      "fieldname": "back_image",
+      "fieldtype": "Attach Image",
+      "label": "Back Image (Private)",
+      "make_attachment_public": 0
+    },
+    {
+      "fieldname": "expiry_date",
+      "fieldtype": "Date",
+      "label": "Expiry Date"
+    },
+    {
+      "fieldname": "verified_by",
+      "fieldtype": "Link",
+      "label": "Verified By",
+      "options": "User"
+    },
+    {
+      "fieldname": "retention_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Retention Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "view_access_log",
+      "fieldtype": "Code",
+      "label": "View Access Log",
+      "options": "JSON",
+      "read_only": 1
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Hotel PMS",
+  "name": "Guest ID Document",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Hotel Manager",
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "role": "Front Desk",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

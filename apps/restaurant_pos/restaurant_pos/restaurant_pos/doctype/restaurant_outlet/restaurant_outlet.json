@@ -1,0 +1,90 @@
+{
+  "actions": [],
+  "autoname": "field:outlet_name",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "outlet_name",
+    "cost_center",
+    "kitchen_warehouse",
+    "tax_template",
+    "tax_rate",
+    "is_active"
+  ],
+  "fields": [
+    {
+      "fieldname": "outlet_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Outlet Name",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "cost_center",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Cost Center",
+      "options": "Cost Center",
+      "reqd": 1
+    },
+    {
+      "fieldname": "kitchen_warehouse",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Kitchen Warehouse",
+      "options": "Warehouse",
+      "reqd": 1
+    },
+    {
+      "fieldname": "tax_template",
+      "fieldtype": "Link",
+      "label": "Sales Taxes and Charges Template",
+      "options": "Sales Taxes and Charges Template"
+    },
+    {
+      "default": "5.0",
+      "fieldname": "tax_rate",
+      "fieldtype": "Percent",
+      "label": "Default Tax Rate (%)"
+    },
+    {
+      "default": "1",
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "label": "Is Active"
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Restaurant POS",
+  "name": "Restaurant Outlet",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Restaurant Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Waiter"
+    },
+    {
+      "read": 1,
+      "role": "Kitchen Staff"
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

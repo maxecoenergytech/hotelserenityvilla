@@ -1,0 +1,42 @@
+[
+  {
+    "doctype": "Role",
+    "name": "Owner",
+    "role_name": "Owner",
+    "desk_access": 1,
+    "two_factor_auth": 1,
+    "is_custom": 1,
+    "restrict_to_domain": "",
+    "description": "Property owner with read-only Executive Dashboard, cross-module reports, and salary visibility."
+  },
+  {
+    "doctype": "Role",
+    "name": "Executive",
+    "role_name": "Executive",
+    "desk_access": 1,
+    "two_factor_auth": 1,
+    "is_custom": 1,
+    "restrict_to_domain": "",
+    "description": "Read-only executive role for dashboard KPIs and snapshots without operational write or salary access."
+  },
+  {
+    "doctype": "Role",
+    "name": "HR Manager",
+    "role_name": "HR Manager",
+    "desk_access": 1,
+    "two_factor_auth": 1,
+    "is_custom": 0,
+    "restrict_to_domain": "",
+    "description": "Full HRMS access: employees, attendance, shifts, leave, payroll, and private employee documents."
+  },
+  {
+    "doctype": "Role",
+    "name": "Department Head",
+    "role_name": "Department Head",
+    "desk_access": 1,
+    "two_factor_auth": 0,
+    "is_custom": 1,
+    "restrict_to_domain": "",
+    "description": "Attendance and leave approvals for own department only; no salary or payroll visibility."
+  }
+]

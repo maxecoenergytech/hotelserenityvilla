@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Astro
+node_modules/
+website/dist/
+website/.astro/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Frappe / Backups / Private files
+sites/
+logs/
+*.sql
+*.sql.gz
+*.tar.gz
+*.enc
+private/

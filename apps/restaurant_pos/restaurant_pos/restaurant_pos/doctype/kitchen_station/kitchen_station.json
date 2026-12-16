@@ -1,0 +1,70 @@
+{
+  "actions": [],
+  "autoname": "field:station_name",
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "station_name",
+    "outlet",
+    "printer_name",
+    "is_active"
+  ],
+  "fields": [
+    {
+      "fieldname": "station_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Station Name",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "outlet",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Outlet",
+      "options": "Restaurant Outlet",
+      "reqd": 1
+    },
+    {
+      "fieldname": "printer_name",
+      "fieldtype": "Data",
+      "label": "Printer Name"
+    },
+    {
+      "default": "1",
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "label": "Is Active"
+    }
+  ],
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Restaurant POS",
+  "name": "Kitchen Station",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Restaurant Manager",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Kitchen Staff",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Waiter"
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

@@ -1,0 +1,225 @@
+---
+import site from '../data/site.config.json';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${site.property.name} — ${site.property.tagline}`,
+  description = site.property.heroSubtitle,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const navLinks = [
+  { label: 'Rooms', href: '/rooms' },
+  { label: 'Restaurant', href: '/restaurant' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Contact', href: '/contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col selection:bg-forest selection:text-white dark:selection:bg-forest-mint dark:selection:text-forest-dark">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-forest focus:text-white focus:outline-none"
+    >
+      Skip to main content
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-forest/10 dark:border-white/10 bg-cream/90 dark:bg-cream-dark/90 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-forest dark:focus-visible:ring-forest-mint rounded-lg p-1">
+          <span class="w-9 h-9 rounded-full bg-forest dark:bg-forest-light text-cream flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+            B
+          </span>
+          <span class="font-serif text-lg sm:text-xl font-semibold text-forest dark:text-ink-light tracking-tight">
+            {site.property.name}
+          </span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-7">
+          {
+            navLinks.map((item) => {
+              const active = currentPath === item.href || currentPath === `${item.href}/`;
+              return (
+                <a
+                  href={item.href}
+                  class={`text-sm font-medium transition-colors ${
+                    active
+                      ? 'text-forest dark:text-forest-mint font-semibold'
+                      : 'text-ink-muted dark:text-ink-lightMuted hover:text-forest dark:hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })
+          }
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle light and dark mode"
+            class="p-2 rounded-lg border border-forest/15 dark:border-white/15 text-ink-muted dark:text-ink-lightMuted hover:text-forest dark:hover:text-white hover:bg-cream-warm dark:hover:bg-cream-darkCard transition-colors"
+          >
+            <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+
+          <a
+            href="/portal-login"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-forest hover:bg-forest-light text-white text-sm font-semibold shadow-sm transition-colors"
+          >
+            Login
+          </a>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="md:hidden p-2 rounded-lg border border-forest/15 dark:border-white/15 text-ink dark:text-ink-light hover:bg-cream-warm dark:hover:bg-cream-darkCard"
+          >
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-forest/10 dark:border-white/10 bg-cream dark:bg-cream-dark px-4 py-4 space-y-2">
+        {
+          navLinks.map((item) => (
+            <a
+              href={item.href}
+              class="block px-3 py-2 rounded-lg text-base font-medium text-ink dark:text-ink-light hover:bg-cream-warm dark:hover:bg-cream-darkCard"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <a
+          href="/reports"
+          class="block px-3 py-2 rounded-lg text-base font-medium text-ink-muted dark:text-ink-lightMuted hover:bg-cream-warm dark:hover:bg-cream-darkCard"
+        >
+          Reports (Portal)
+        </a>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-forest/15 dark:border-white/10 bg-cream-warm dark:bg-cream-darkCard mt-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+          <div class="md:col-span-2 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-forest dark:bg-forest-light text-cream flex items-center justify-center font-serif font-bold text-sm">
+                B
+              </span>
+              <span class="font-serif text-xl font-semibold text-forest dark:text-ink-light">
+                {site.property.name}
+              </span>
+            </div>
+            <p class="text-sm text-ink-muted dark:text-ink-lightMuted max-w-md leading-relaxed">
+              {site.property.tagline} {site.contact.address}.
+            </p>
+            <p class="text-sm text-ink-muted dark:text-ink-lightMuted">
+              <a href={site.contact.phoneHref} class="hover:text-forest dark:hover:text-forest-mint underline decoration-forest/30">
+                {site.contact.phone}
+              </a>
+              {' · '}
+              <a href={`mailto:${site.contact.email}`} class="hover:text-forest dark:hover:text-forest-mint underline decoration-forest/30">
+                {site.contact.email}
+              </a>
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-sm font-semibold uppercase tracking-wider text-forest dark:text-forest-mint mb-3">
+              Explore
+            </h3>
+            <ul class="space-y-2 text-sm text-ink-muted dark:text-ink-lightMuted">
+              <li><a href="/" class="hover:text-forest dark:hover:text-white">Home</a></li>
+              <li><a href="/rooms" class="hover:text-forest dark:hover:text-white">Rooms &amp; Suites</a></li>
+              <li><a href="/restaurant" class="hover:text-forest dark:hover:text-white">Restaurant &amp; Menu</a></li>
+              <li><a href="/gallery" class="hover:text-forest dark:hover:text-white">Gallery</a></li>
+              <li><a href="/contact" class="hover:text-forest dark:hover:text-white">About &amp; Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-sm font-semibold uppercase tracking-wider text-forest dark:text-forest-mint mb-3">
+              Portal &amp; Policies
+            </h3>
+            <ul class="space-y-2 text-sm text-ink-muted dark:text-ink-lightMuted">
+              <li><a href="/portal-login" class="hover:text-forest dark:hover:text-white">Portal Login</a></li>
+              <li><a href="/reports" class="hover:text-forest dark:hover:text-white">Reports (Authorised)</a></li>
+              <li><a href="/privacy" class="hover:text-forest dark:hover:text-white">Privacy Policy &amp; Terms</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-forest/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted dark:text-ink-lightMuted">
+          <p>&copy; {new Date().getFullYear()} {site.property.name}. Static public site — zero guest or business data stored here.</p>
+          <p>Portal hosted separately at <a href={site.portal.baseUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-forest dark:hover:text-forest-mint">{site.portal.baseUrl}</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "actions": [],
+  "creation": "2026-12-16 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "item_code",
+    "item_name",
+    "bom",
+    "qty",
+    "rate",
+    "amount",
+    "modifiers",
+    "kitchen_station",
+    "kitchen_status",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "item_code",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Item",
+      "options": "Item",
+      "reqd": 1
+    },
+    {
+      "fieldname": "item_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Item Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "bom",
+      "fieldtype": "Link",
+      "label": "Recipe / BOM",
+      "options": "BOM"
+    },
+    {
+      "default": "1",
+      "fieldname": "qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Qty",
+      "reqd": 1
+    },
+    {
+      "fieldname": "rate",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Rate",
+      "reqd": 1
+    },
+    {
+      "fieldname": "amount",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Amount",
+      "read_only": 1
+    },
+    {
+      "fieldname": "modifiers",
+      "fieldtype": "Small Text",
+      "label": "Modifiers"
+    },
+    {
+      "fieldname": "kitchen_station",
+      "fieldtype": "Link",
+      "label": "Kitchen Station",
+      "options": "Kitchen Station"
+    },
+    {
+      "default": "New",
+      "fieldname": "kitchen_status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Kitchen Status",
+      "options": "New\nPreparing\nReady\nServed\nVoid",
+      "reqd": 1
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Data",
+      "label": "Notes"
+    }
+  ],
+  "istable": 1,
+  "links": [],
+  "modified": "2026-12-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Restaurant POS",
+  "name": "Order Item",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

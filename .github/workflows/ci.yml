@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Ruff
+        run: pip install ruff
+      - name: Lint Python
+        run: ruff check apps/
+      - name: Run unit tests (hotel_pms)
+        run: python -m unittest discover -s apps/hotel_pms/hotel_pms/tests -p "test_*.py" -v
+      - name: Run unit tests (restaurant_pos)
+        run: python -m unittest discover -s apps/restaurant_pos/restaurant_pos/tests -p "test_*.py" -v
+      - name: Run unit tests (executive_view)
+        run: python -m unittest discover -s apps/executive_view/executive_view/tests -p "test_*.py" -v
+
+  website-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install & build Astro website
+        working-directory: website
+        run: |
+          npm ci || npm install
+          npm run build

@@ -1,0 +1,111 @@
+{
+  "property": {
+    "name": "Client Hotel Name",
+    "shortName": "Client Hotel",
+    "tagline": "Your short property tagline here.",
+    "heroTitle": "Welcome to Client Hotel Name",
+    "heroSubtitle": "A short description of the rooms, dining, and hospitality experience.",
+    "established": "2026"
+  },
+  "contact": {
+    "address": "Street Address, City, State PIN",
+    "phone": "+91 00000 00000",
+    "whatsappNumber": "910000000000",
+    "email": "reservations@clienthotel.com",
+    "checkIn": "2:00 PM",
+    "checkOut": "11:00 AM",
+    "restaurantHours": {
+      "breakfast": "7:00 AM – 10:30 AM",
+      "lunch": "12:30 PM – 3:30 PM",
+      "dinner": "7:00 PM – 11:00 PM"
+    },
+    "mapCoordinates": "0.0000° N, 0.0000° E"
+  },
+  "portal": {
+    "baseUrl": "https://portal.clienthotel.com"
+  },
+  "highlights": [
+    {
+      "id": "rooms",
+      "title": "Comfortable Rooms",
+      "description": "Replace with room count and key room highlight.",
+      "href": "/rooms"
+    },
+    {
+      "id": "restaurant",
+      "title": "In-House Restaurant",
+      "description": "Replace with dining highlight.",
+      "href": "/restaurant"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "standard-room",
+      "name": "Standard Room",
+      "category": "Standard",
+      "rateFrom": "4,500",
+      "currency": "Rs.",
+      "size": "280 sq ft",
+      "capacity": "2 Guests",
+      "bed": "Queen Bed",
+      "featured": true,
+      "summary": "Replace with real room description.",
+      "amenities": ["Complimentary Breakfast", "Wi-Fi", "Air Conditioning"]
+    },
+    {
+      "id": "deluxe-room",
+      "name": "Deluxe Room",
+      "category": "Deluxe",
+      "rateFrom": "6,500",
+      "currency": "Rs.",
+      "size": "380 sq ft",
+      "capacity": "3 Guests",
+      "bed": "King Bed",
+      "featured": true,
+      "summary": "Replace with real deluxe room description.",
+      "amenities": ["Balcony", "Complimentary Breakfast", "Wi-Fi", "Tea & Coffee Maker"]
+    }
+  ],
+  "restaurant": {
+    "name": "Client Restaurant Name",
+    "tagline": "Replace with restaurant tagline.",
+    "categories": [
+      {
+        "name": "Starters",
+        "items": [
+          {
+            "name": "Sample Starter",
+            "description": "Replace with real dish description.",
+            "price": "350",
+            "dietary": "Vegetarian"
+          }
+        ]
+      },
+      {
+        "name": "Main Course",
+        "items": [
+          {
+            "name": "Sample Main",
+            "description": "Replace with real main course description.",
+            "price": "550",
+            "dietary": "Signature"
+          }
+        ]
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "quote": "Replace with real guest review.",
+      "author": "Guest Name",
+      "source": "Verified Guest"
+    }
+  ],
+  "gallery": [
+    {
+      "title": "Property Exterior",
+      "category": "Grounds",
+      "caption": "Replace with real gallery caption."
+    }
+  ]
+}

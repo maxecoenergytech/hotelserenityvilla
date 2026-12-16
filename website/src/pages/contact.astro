@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import site from '../data/site.config.json';
+---
+
+<BaseLayout
+  title={`About & Contact — ${site.property.name}`}
+  description={`Reach ${site.property.name} by phone, WhatsApp, or our portal enquiry form.`}
+>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="max-w-2xl space-y-3 mb-12">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-forest-light dark:text-forest-mint">
+        About &amp; Contact
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-ink dark:text-ink-light">
+        We&rsquo;d Love to Host You
+      </h1>
+      <p class="text-base text-ink-muted dark:text-ink-lightMuted leading-relaxed">
+        Founded in {site.property.established}, {site.property.name} blends quiet residential charm with attentive service. Reach our desk directly or submit an enquiry below.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-6">
+        <div class="rounded-2xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-6 space-y-5 shadow-sm">
+          <div>
+            <h2 class="font-serif text-lg font-semibold text-forest dark:text-forest-mint">
+              Address
+            </h2>
+            <p class="mt-1 text-sm text-ink dark:text-ink-light leading-relaxed">
+              {site.contact.address}
+            </p>
+            <p class="mt-1 text-xs text-ink-muted dark:text-ink-lightMuted">
+              Coordinates: {site.contact.mapCoordinates}
+            </p>
+          </div>
+
+          <div class="border-t border-forest/10 dark:border-white/10 pt-4 space-y-3">
+            <h2 class="font-serif text-lg font-semibold text-forest dark:text-forest-mint">
+              Direct Channels
+            </h2>
+            <div class="flex flex-col gap-2.5 text-sm">
+              <a
+                href={site.contact.phoneHref}
+                class="inline-flex items-center justify-between px-4 py-2.5 rounded-lg border border-forest/15 dark:border-white/15 hover:border-forest dark:hover:border-forest-mint transition-colors"
+              >
+                <span class="font-medium text-ink dark:text-ink-light">Call Front Desk</span>
+                <span class="text-forest dark:text-forest-mint font-semibold">{site.contact.phone}</span>
+              </a>
+              <a
+                href={`https://wa.me/${site.contact.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-between px-4 py-2.5 rounded-lg border border-forest/15 dark:border-white/15 hover:border-forest dark:hover:border-forest-mint transition-colors"
+              >
+                <span class="font-medium text-ink dark:text-ink-light">WhatsApp Concierge</span>
+                <span class="text-forest dark:text-forest-mint font-semibold">Chat &rarr;</span>
+              </a>
+              <a
+                href={`mailto:${site.contact.email}`}
+                class="inline-flex items-center justify-between px-4 py-2.5 rounded-lg border border-forest/15 dark:border-white/15 hover:border-forest dark:hover:border-forest-mint transition-colors"
+              >
+                <span class="font-medium text-ink dark:text-ink-light">Email</span>
+                <span class="text-forest dark:text-forest-mint font-semibold truncate ml-2">{site.contact.email}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <EnquiryForm heading="Room, Dining & Event Enquiry" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

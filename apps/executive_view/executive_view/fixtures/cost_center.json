@@ -1,0 +1,20 @@
+[
+  {
+    "doctype": "Cost Center",
+    "name": "Hotel",
+    "cost_center_name": "Hotel",
+    "is_group": 0,
+    "disabled": 0,
+    "parent_cost_center": "Main - Company",
+    "description": "Profit centre for hotel rooms, folios, and hotel staff payroll."
+  },
+  {
+    "doctype": "Cost Center",
+    "name": "Restaurant",
+    "cost_center_name": "Restaurant",
+    "is_group": 0,
+    "disabled": 0,
+    "parent_cost_center": "Main - Company",
+    "description": "Profit centre for restaurant POS outlets, kitchen, and restaurant staff payroll."
+  }
+]
