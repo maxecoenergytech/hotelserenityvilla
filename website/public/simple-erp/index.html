@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hotel Serenity Villa — Simple HTML Management Package</title>
+  <style>
+    :root {
+      --green: #1B4332;
+      --green-light: #2D6A4F;
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --text: #1C2420;
+      --muted: #5C6B63;
+      --border: #DCE3DF;
+      --amber: #D97706;
+      --red: #C85A3F;
+      --soft: #EEF4F0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header { background: var(--green); color: #fff; padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    header h1 { margin: 0; font-size: 20px; }
+    header small { opacity: .85; display: block; margin-top: 2px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav button { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.28); padding: 9px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; }
+    nav button.active { background: #fff; color: var(--green); }
+    main { max-width: 1120px; margin: 22px auto; padding: 0 16px 40px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .card h2, .card h3 { margin: 0 0 12px; color: var(--green); font-size: 18px; }
+    .kpi { font-size: 26px; font-weight: 700; color: var(--green); margin: 4px 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: end; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+    input, select { width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff; }
+    .btn { background: var(--green); color: #fff; border: 0; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .btn:hover { background: var(--green-light); }
+    .btn.sec { background: #fff; color: var(--green); border: 1px solid var(--green); }
+    .btn.danger { background: var(--red); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; color: var(--muted); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--soft); color: var(--green); }
+    .badge.out { background: #E5E7EB; color: #374151; }
+    .badge.void { background: #FEE2E2; color: #991B1B; }
+    .badge.exp { background: #FEF3C7; color: #92400E; }
+    .toast { position: fixed; bottom: 18px; right: 18px; background: var(--green); color: #fff; padding: 10px 16px; border-radius: 8px; display: none; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+    @media (max-width: 640px) { table { display: block; overflow-x: auto; } }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Hotel Serenity Villa — Simple Management</h1>
+    <small>Guwahati, Assam · Pure HTML Package (works offline or on GitHub Pages)</small>
+  </div>
+  <nav>
+    <button class="active" onclick="switchTab('guests', this)">1. Guest Details</button>
+    <button onclick="switchTab('restaurant', this)">2. Restaurant Details</button>
+    <button onclick="switchTab('accounts', this)">3. Accounts Management</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. GUEST DETAILS -->
+  <section id="tab-guests" class="panel active">
+    <div class="grid">
+      <div class="card"><div class="muted">Guests In-House</div><div class="kpi" id="kpi-inhouse">0</div></div>
+      <div class="card"><div class="muted">Checked Out</div><div class="kpi" id="kpi-checkedout">0</div></div>
+      <div class="card"><div class="muted">Pending Room Bills</div><div class="kpi" id="kpi-pending-bills">Rs. 0</div></div>
+    </div>
+
+    <div class="card">
+      <h3>New Guest Check-In / Booking</h3>
+      <form id="guest-form" class="form-grid" onsubmit="addGuest(event)">
+        <label>Guest Name<input id="g-name" required placeholder="e.g. Aarav Sharma" /></label>
+        <label>Phone<input id="g-phone" required placeholder="e.g. +91 98765 43210" /></label>
+        <label>Room No.<input id="g-room" required placeholder="e.g. 102" /></label>
+        <label>Nights<input id="g-nights" type="number" min="1" value="2" required /></label>
+        <label>Rate / Night (Rs.)<input id="g-rate" type="number" min="100" value="1800" required /></label>
+        <label>Booking Source
+          <select id="g-source">
+            <option>Walk-in</option>
+            <option>Booking.com</option>
+            <option>MakeMyTrip</option>
+            <option>Goibibo</option>
+            <option>Phone / Website</option>
+          </select>
+        </label>
+        <label>ID Type &amp; Last 4<input id="g-id" placeholder="Aadhaar ****1234" /></label>
+        <div><button class="btn" type="submit" style="width:100%">Check In Guest</button></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <h3 style="margin:0">Guest Register &amp; Bills</h3>
+        <input id="g-search" placeholder="Search guest or room..." oninput="render()" style="max-width:240px" />
+      </div>
+      <table>
+        <thead>
+          <tr><th>Room</th><th>Guest &amp; Phone</th><th>Source &amp; ID</th><th>Room + Food Bill</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="guest-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. RESTAURANT DETAILS -->
+  <section id="tab-restaurant" class="panel">
+    <div class="grid">
+      <div class="card"><div class="muted">Total Orders</div><div class="kpi" id="kpi-orders">0</div></div>
+      <div class="card"><div class="muted">Room-Service Orders</div><div class="kpi" id="kpi-room-orders">0</div></div>
+      <div class="card"><div class="muted">Restaurant Sales (incl. GST)</div><div class="kpi" id="kpi-rest-sales">Rs. 0</div></div>
+    </div>
+
+    <div class="card">
+      <h3>New Restaurant Order</h3>
+      <form id="order-form" class="form-grid" onsubmit="addOrder(event)">
+        <label>Order Type
+          <select id="o-type" onchange="toggleOrderTarget()">
+            <option value="Dine-in">Dine-in</option>
+            <option value="Takeaway">Takeaway</option>
+            <option value="Room Service">Room Service (Add to Guest Bill)</option>
+          </select>
+        </label>
+        <label id="o-table-wrap">Table / Note<input id="o-table" value="Table 1" /></label>
+        <label id="o-room-wrap" style="display:none">In-House Room<select id="o-room"></select></label>
+        <label>Menu Item
+          <select id="o-item">
+            <option value="Serenity Veg Thali|220">Serenity Veg Thali — Rs. 220</option>
+            <option value="Paneer Butter Masala & Naan|290">Paneer Butter Masala &amp; Naan — Rs. 290</option>
+            <option value="Home-Style Chicken Curry|320">Home-Style Chicken Curry — Rs. 320</option>
+            <option value="Aloo Paratha & Curd|140">Aloo Paratha &amp; Curd — Rs. 140</option>
+            <option value="Assam Masala Chai|60">Assam Masala Chai — Rs. 60</option>
+          </select>
+        </label>
+        <label>Quantity<input id="o-qty" type="number" min="1" value="1" required /></label>
+        <div><button class="btn" type="submit" style="width:100%">Place Order (+5% GST)</button></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Restaurant Orders</h3>
+      <table>
+        <thead>
+          <tr><th>Order #</th><th>Type / Target</th><th>Item</th><th>Total (incl. 5% GST)</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="order-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. ACCOUNTS MANAGEMENT -->
+  <section id="tab-accounts" class="panel">
+    <div class="grid">
+      <div class="card"><div class="muted">Room Revenue</div><div class="kpi" id="acc-room-rev">Rs. 0</div></div>
+      <div class="card"><div class="muted">Restaurant Revenue</div><div class="kpi" id="acc-rest-rev">Rs. 0</div></div>
+      <div class="card"><div class="muted">Expenses / Commissions</div><div class="kpi" id="acc-expenses">Rs. 0</div></div>
+      <div class="card"><div class="muted">Net Balance</div><div class="kpi" id="acc-net">Rs. 0</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Record Expense / Payout</h3>
+      <form id="expense-form" class="form-grid" onsubmit="addExpense(event)">
+        <label>Category
+          <select id="e-cat">
+            <option>Kitchen Groceries</option>
+            <option>Staff Salary</option>
+            <option>Agent Commission</option>
+            <option>Utilities &amp; Maintenance</option>
+            <option>Other Expense</option>
+          </select>
+        </label>
+        <label>Description<input id="e-desc" required placeholder="e.g. Fresh vegetables & paneer" /></label>
+        <label>Amount (Rs.)<input id="e-amt" type="number" min="1" required placeholder="1500" /></label>
+        <div><button class="btn" type="submit" style="width:100%">Add Expense</button></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <h3 style="margin:0">Accounts Ledger</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn sec" onclick="exportBackup()">Export JSON Backup</button>
+          <button class="btn sec" onclick="resetDemo()">Reset Sample Data</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Module</th><th>Description</th><th>Type</th><th>Amount</th></tr>
+        </thead>
+        <tbody id="ledger-table"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'serenity_villa_simple_erp_v1';
+
+const DEFAULT_DATA = {
+  guests: [
+    { id: 'G-101', name: 'Mr. Rao', phone: '+91 98765 11001', room: '101', nights: 2, rate: 1800, source: 'Booking.com', idProof: 'Aadhaar ****1101', status: 'In-House', date: '2026-12-17' },
+    { id: 'G-201', name: 'Ms. Dsouza', phone: '+91 98765 22002', room: '201', nights: 3, rate: 2500, source: 'Walk-in', idProof: 'Passport ****2201', status: 'In-House', date: '2026-12-17' },
+    { id: 'G-104', name: 'Mr. Bora', phone: '+91 98765 33003', room: '104', nights: 1, rate: 1200, source: 'MakeMyTrip', idProof: 'DL ****3303', status: 'Checked Out', date: '2026-12-16' }
+  ],
+  orders: [
+    { id: 'ORD-1', type: 'Room Service', target: '101', item: 'Serenity Veg Thali', qty: 2, subtotal: 440, gst: 22, total: 462, status: 'Active', date: '2026-12-17' },
+    { id: 'ORD-2', type: 'Dine-in', target: 'Table 3', item: 'Paneer Butter Masala & Naan', qty: 1, subtotal: 290, gst: 15, total: 305, status: 'Active', date: '2026-12-17' }
+  ],
+  expenses: [
+    { id: 'EXP-1', category: 'Kitchen Groceries', desc: 'Daily dairy, paneer & vegetables', amount: 1850, date: '2026-12-17' },
+    { id: 'EXP-2', category: 'Agent Commission', desc: 'Booking.com commission (Room 101)', amount: 360, date: '2026-12-17' }
+  ]
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : structuredClone(DEFAULT_DATA);
+  } catch {
+    return structuredClone(DEFAULT_DATA);
+  }
+}
+
+let state = loadState();
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 2400);
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleOrderTarget() {
+  const isRoom = document.getElementById('o-type').value === 'Room Service';
+  document.getElementById('o-table-wrap').style.display = isRoom ? 'none' : 'block';
+  document.getElementById('o-room-wrap').style.display = isRoom ? 'block' : 'none';
+}
+
+function guestFoodTotal(room) {
+  return state.orders
+    .filter(o => o.type === 'Room Service' && o.target === room && o.status !== 'Void')
+    .reduce((sum, o) => sum + o.total, 0);
+}
+
+function addGuest(e) {
+  e.preventDefault();
+  state.guests.unshift({
+    id: 'G-' + Date.now().toString().slice(-4),
+    name: document.getElementById('g-name').value.trim(),
+    phone: document.getElementById('g-phone').value.trim(),
+    room: document.getElementById('g-room').value.trim(),
+    nights: Number(document.getElementById('g-nights').value),
+    rate: Number(document.getElementById('g-rate').value),
+    source: document.getElementById('g-source').value,
+    idProof: document.getElementById('g-id').value.trim() || 'Pending',
+    status: 'In-House',
+    date: new Date().toISOString().slice(0, 10)
+  });
+  saveState();
+  e.target.reset();
+  document.getElementById('g-nights').value = 2;
+  document.getElementById('g-rate').value = 1800;
+  toast('Guest checked in.');
+  render();
+}
+
+function checkoutGuest(id) {
+  const g = state.guests.find(x => x.id === id);
+  if (g) { g.status = 'Checked Out'; saveState(); toast('Guest checked out & bill settled.'); render(); }
+}
+
+function addOrder(e) {
+  e.preventDefault();
+  const type = document.getElementById('o-type').value;
+  const target = type === 'Room Service'
+    ? document.getElementById('o-room').value
+    : (document.getElementById('o-table').value.trim() || 'Counter');
+  if (type === 'Room Service' && !target) { toast('No in-house room selected.'); return; }
+  const [item, rateStr] = document.getElementById('o-item').value.split('|');
+  const qty = Number(document.getElementById('o-qty').value);
+  const subtotal = Number(rateStr) * qty;
+  const gst = Math.round(subtotal * 0.05);
+  state.orders.unshift({
+    id: 'ORD-' + (state.orders.length + 1),
+    type, target, item, qty, subtotal, gst, total: subtotal + gst,
+    status: 'Active',
+    date: new Date().toISOString().slice(0, 10)
+  });
+  saveState();
+  toast(type === 'Room Service' ? `Charged Rs. ${subtotal + gst} to Room ${target}.` : 'Order recorded.');
+  render();
+}
+
+function voidOrder(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (o) { o.status = 'Void'; saveState(); toast('Order voided.'); render(); }
+}
+
+function addExpense(e) {
+  e.preventDefault();
+  state.expenses.unshift({
+    id: 'EXP-' + (state.expenses.length + 1),
+    category: document.getElementById('e-cat').value,
+    desc: document.getElementById('e-desc').value.trim(),
+    amount: Number(document.getElementById('e-amt').value),
+    date: new Date().toISOString().slice(0, 10)
+  });
+  saveState();
+  e.target.reset();
+  toast('Expense added to accounts.');
+  render();
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `hotel-serenity-villa-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+
+function resetDemo() {
+  state = structuredClone(DEFAULT_DATA);
+  saveState();
+  toast('Sample data restored.');
+  render();
+}
+
+function render() {
+  const q = (document.getElementById('g-search').value || '').toLowerCase();
+  const inhouse = state.guests.filter(g => g.status === 'In-House');
+  const checkedOut = state.guests.filter(g => g.status === 'Checked Out');
+  let pendingBills = 0;
+  inhouse.forEach(g => { pendingBills += (g.nights * g.rate) + guestFoodTotal(g.room); });
+
+  document.getElementById('kpi-inhouse').textContent = inhouse.length;
+  document.getElementById('kpi-checkedout').textContent = checkedOut.length;
+  document.getElementById('kpi-pending-bills').textContent = `Rs. ${pendingBills.toLocaleString('en-IN')}`;
+
+  document.getElementById('guest-table').innerHTML = state.guests
+    .filter(g => g.name.toLowerCase().includes(q) || g.room.toLowerCase().includes(q))
+    .map(g => {
+      const roomAmt = g.nights * g.rate;
+      const foodAmt = guestFoodTotal(g.room);
+      const total = roomAmt + foodAmt;
+      return `<tr>
+        <td><b>${g.room}</b></td>
+        <td>${g.name}<div class="muted">${g.phone}</div></td>
+        <td>${g.source}<div class="muted">${g.idProof}</div></td>
+        <td><b>Rs. ${total.toLocaleString('en-IN')}</b><div class="muted">Room ${roomAmt} + Food ${foodAmt}</div></td>
+        <td><span class="badge ${g.status === 'Checked Out' ? 'out' : ''}">${g.status}</span></td>
+        <td>${g.status === 'In-House' ? `<button class="btn sec" onclick="checkoutGuest('${g.id}')">Check Out</button>` : 'Settled'}</td>
+      </tr>`;
+    }).join('');
+
+  document.getElementById('o-room').innerHTML = inhouse.length
+    ? inhouse.map(g => `<option value="${g.room}">Room ${g.room} — ${g.name}</option>`).join('')
+    : '<option value="">No rooms in-house</option>';
+
+  const activeOrders = state.orders.filter(o => o.status !== 'Void');
+  const restSales = activeOrders.reduce((s, o) => s + o.total, 0);
+  document.getElementById('kpi-orders').textContent = activeOrders.length;
+  document.getElementById('kpi-room-orders').textContent = activeOrders.filter(o => o.type === 'Room Service').length;
+  document.getElementById('kpi-rest-sales').textContent = `Rs. ${restSales.toLocaleString('en-IN')}`;
+
+  document.getElementById('order-table').innerHTML = state.orders.map(o => `<tr>
+    <td><b>${o.id}</b></td>
+    <td>${o.type}<div class="muted">${o.target}</div></td>
+    <td>${o.item} x${o.qty}</td>
+    <td>Rs. ${o.total.toLocaleString('en-IN')}</td>
+    <td><span class="badge ${o.status === 'Void' ? 'void' : ''}">${o.status}</span></td>
+    <td>${o.status === 'Void' ? '-' : `<button class="btn danger" onclick="voidOrder('${o.id}')">Void</button>`}</td>
+  </tr>`).join('');
+
+  const roomRev = state.guests.reduce((s, g) => s + (g.nights * g.rate), 0);
+  const expTotal = state.expenses.reduce((s, x) => s + x.amount, 0);
+  const net = roomRev + restSales - expTotal;
+  document.getElementById('acc-room-rev').textContent = `Rs. ${roomRev.toLocaleString('en-IN')}`;
+  document.getElementById('acc-rest-rev').textContent = `Rs. ${restSales.toLocaleString('en-IN')}`;
+  document.getElementById('acc-expenses').textContent = `Rs. ${expTotal.toLocaleString('en-IN')}`;
+  document.getElementById('acc-net').textContent = `Rs. ${net.toLocaleString('en-IN')}`;
+
+  const ledger = [
+    ...state.guests.map(g => ({ date: g.date, mod: 'Hotel', desc: `Room ${g.room} — ${g.name} (${g.nights} nights)`, type: 'Income', amt: g.nights * g.rate })),
+    ...activeOrders.map(o => ({ date: o.date, mod: 'Restaurant', desc: `${o.id}: ${o.item} x${o.qty} (${o.type})`, type: 'Income', amt: o.total })),
+    ...state.expenses.map(x => ({ date: x.date, mod: 'Accounts', desc: `${x.category}: ${x.desc}`, type: 'Expense', amt: x.amount }))
+  ].sort((a, b) => b.date.localeCompare(a.date));
+
+  document.getElementById('ledger-table').innerHTML = ledger.map(r => `<tr>
+    <td>${r.date}</td>
+    <td>${r.mod}</td>
+    <td>${r.desc}</td>
+    <td><span class="badge ${r.type === 'Expense' ? 'exp' : ''}">${r.type}</span></td>
+    <td><b>${r.type === 'Expense' ? '-' : '+'}Rs. ${r.amt.toLocaleString('en-IN')}</b></td>
+  </tr>`).join('');
+}
+
+render();
+</script>
+</body>
+</html>
