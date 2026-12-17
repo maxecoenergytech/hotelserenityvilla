@@ -13,6 +13,22 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Hotel",
+  name: site.property.name,
+  description: site.property.heroSubtitle,
+  telephone: site.contact.phone,
+  email: site.contact.email,
+  checkinTime: site.contact.checkIn,
+  checkoutTime: site.contact.checkOut,
+  priceRange: "Rs. 1,200 - Rs. 2,500",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.contact.address,
+    addressCountry: "IN",
+  },
+};
 const navLinks = [
   { label: 'Rooms', href: '/rooms' },
   { label: 'Restaurant', href: '/restaurant' },
@@ -28,6 +44,12 @@ const navLinks = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/hero.jpg" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -56,7 +78,7 @@ const navLinks = [
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
         <a href="/" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-forest dark:focus-visible:ring-forest-mint rounded-lg p-1">
           <span class="w-9 h-9 rounded-full bg-forest dark:bg-forest-light text-cream flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
-            B
+            {site.property.name.charAt(0)}
           </span>
           <span class="font-serif text-lg sm:text-xl font-semibold text-forest dark:text-ink-light tracking-tight">
             {site.property.name}
