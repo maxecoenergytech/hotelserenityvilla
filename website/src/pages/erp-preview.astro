@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.config.json';
+---
+
+<BaseLayout title={`ERP Module Preview — ${site.property.name}`}>
+  <section class="bg-forest-dark text-cream py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-forest-pale/80 font-semibold">Interactive Client Preview</p>
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-white mt-1">
+          {site.property.name} — ERP Modules
+        </h1>
+        <p class="text-sm text-cream-warm/80 mt-2 max-w-2xl">
+          Sample browser preview of the 4 ERPNext modules (<code class="text-forest-pale">hotel_pms</code>, <code class="text-forest-pale">restaurant_pos</code>, <code class="text-forest-pale">executive_view</code>, <code class="text-forest-pale">Frappe HR</code>). Runs on sample data only; live data stays on your local/VPS server.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="erp-tabs">
+        <button data-tab="hotel" class="erp-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white text-forest-dark">Front Desk</button>
+        <button data-tab="pos" class="erp-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white/15 text-white hover:bg-white/25">Restaurant POS</button>
+        <button data-tab="admin" class="erp-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white/15 text-white hover:bg-white/25">Admin Desk</button>
+        <button data-tab="owner" class="erp-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white/15 text-white hover:bg-white/25">Owner Dashboard</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <!-- Front Desk -->
+    <div id="panel-hotel" class="erp-panel rounded-2xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-6 shadow-sm">
+      <h2 class="font-serif text-2xl font-semibold text-forest dark:text-forest-mint mb-4">Front Desk — In-House Rooms &amp; Folios</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="border-b border-forest/15 dark:border-white/15 text-xs uppercase text-ink-muted dark:text-ink-lightMuted">
+            <tr><th class="py-2 pr-4">Room</th><th class="py-2 pr-4">Guest</th><th class="py-2 pr-4">Source</th><th class="py-2 pr-4">ID (Masked)</th><th class="py-2">Room-Service Charges (Read-Only)</th></tr>
+          </thead>
+          <tbody id="preview-stays" class="divide-y divide-forest/10 dark:divide-white/10"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Restaurant POS -->
+    <div id="panel-pos" class="erp-panel hidden rounded-2xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-6 shadow-sm space-y-5">
+      <h2 class="font-serif text-2xl font-semibold text-forest dark:text-forest-mint">Restaurant POS — Charge to Room</h2>
+      <div class="flex flex-wrap gap-3 items-end">
+        <label class="text-xs font-semibold uppercase tracking-wider">Room
+          <select id="preview-room" class="mt-1 block rounded-lg border border-forest/20 dark:border-white/20 bg-white dark:bg-cream-dark px-3 py-2 text-sm"></select>
+        </label>
+        <label class="text-xs font-semibold uppercase tracking-wider">Dish
+          <select id="preview-item" class="mt-1 block rounded-lg border border-forest/20 dark:border-white/20 bg-white dark:bg-cream-dark px-3 py-2 text-sm">
+            <option value="Serenity Veg Thali|220">Serenity Veg Thali (Rs. 220)</option>
+            <option value="Paneer Butter Masala & Naan|290">Paneer Butter Masala &amp; Naan (Rs. 290)</option>
+            <option value="Home-Style Chicken Curry|320">Home-Style Chicken Curry (Rs. 320)</option>
+          </select>
+        </label>
+        <label class="text-xs font-semibold uppercase tracking-wider">Qty
+          <input id="preview-qty" type="number" min="1" value="1" class="mt-1 block w-20 rounded-lg border border-forest/20 dark:border-white/20 bg-white dark:bg-cream-dark px-3 py-2 text-sm" />
+        </label>
+        <button id="preview-order-btn" class="px-4 py-2 rounded-lg bg-forest hover:bg-forest-light text-white text-sm font-semibold">Charge to Room</button>
+      </div>
+      <div id="preview-orders" class="text-sm"></div>
+    </div>
+
+    <!-- Admin Desk -->
+    <div id="panel-admin" class="erp-panel hidden space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-4"><p class="text-xs uppercase text-ink-muted">Arrivals Today</p><p class="text-2xl font-bold text-forest dark:text-forest-mint mt-1">8</p></div>
+        <div class="rounded-xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-4"><p class="text-xs uppercase text-ink-muted">Departures Today</p><p class="text-2xl font-bold text-forest dark:text-forest-mint mt-1">6</p></div>
+        <div class="rounded-xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-4"><p class="text-xs uppercase text-ink-muted">Open Orders</p><p id="preview-open-orders" class="text-2xl font-bold text-forest dark:text-forest-mint mt-1">5</p></div>
+        <div class="rounded-xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-4"><p class="text-xs uppercase text-ink-muted">Rooms Out of Order</p><p class="text-2xl font-bold text-forest dark:text-forest-mint mt-1">1</p></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-6">
+          <h3 class="font-serif text-xl font-semibold text-forest dark:text-forest-mint mb-3">Waiting for Approval</h3>
+          <div id="preview-approvals" class="space-y-3 text-sm"></div>
+        </div>
+        <div class="rounded-2xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-6">
+          <h3 class="font-serif text-xl font-semibold text-forest dark:text-forest-mint mb-3">Alerts</h3>
+          <ul class="space-y-2 text-sm text-ink-muted dark:text-ink-lightMuted">
+            <li>• Low stock: paneer, 3 kg left</li>
+            <li>• 3 staff absent today</li>
+            <li>• Nightly backup finished at 2:00 am</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Owner Dashboard -->
+    <div id="panel-owner" class="erp-panel hidden space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-4"><p class="text-xs uppercase text-ink-muted">Revenue Today</p><p id="preview-rev" class="text-2xl font-bold text-forest dark:text-forest-mint mt-1">Rs. 86,400</p></div>
+        <div class="rounded-xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-4"><p class="text-xs uppercase text-ink-muted">Occupancy</p><p class="text-2xl font-bold text-forest dark:text-forest-mint mt-1">7 of 10</p></div>
+        <div class="rounded-xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-4"><p class="text-xs uppercase text-ink-muted">Restaurant Bills</p><p id="preview-bills" class="text-2xl font-bold text-forest dark:text-forest-mint mt-1">42</p></div>
+        <div class="rounded-xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-4"><p class="text-xs uppercase text-ink-muted">Food Cost %</p><p class="text-2xl font-bold text-amber-600 mt-1">33% (Target 30%)</p></div>
+      </div>
+      <div class="rounded-2xl border border-forest/15 dark:border-white/15 bg-cream-card dark:bg-cream-darkCard p-6">
+        <h3 class="font-serif text-xl font-semibold text-forest dark:text-forest-mint mb-4">Revenue This Week (Rooms vs Restaurant)</h3>
+        <div id="preview-chart" class="flex items-end gap-3 h-44 pt-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const state = {
+        stays: [
+          { room: '101', guest: 'Mr. Rao', source: 'Booking.com', id: '********1101', charges: [] },
+          { room: '201', guest: 'Ms. Dsouza', source: 'Walk-in', id: '********2201', charges: [] },
+          { room: '301', guest: 'Mr. Mehta', source: 'MakeMyTrip', id: '********3301', charges: [] },
+        ],
+        orders: [],
+        approvals: [
+          { id: 'APP-1', label: 'Discount Rs. 300, Room 201' },
+          { id: 'APP-2', label: 'Void order, Table 2, Rs. 180' },
+          { id: 'APP-3', label: 'Leave request, Housekeeping' },
+        ],
+        weekly: [
+          { day: 'Mon', rooms: 48, rest: 28 },
+          { day: 'Tue', rooms: 52, rest: 31 },
+          { day: 'Wed', rooms: 45, rest: 26 },
+          { day: 'Thu', rooms: 60, rest: 35 },
+          { day: 'Fri', rooms: 72, rest: 44 },
+          { day: 'Sat', rooms: 81, rest: 52 },
+          { day: 'Sun', rooms: 52, rest: 34.4 },
+        ],
+      };
+
+      function render() {
+        document.getElementById('preview-stays').innerHTML = state.stays.map((s) => {
+          const ch = s.charges.length
+            ? s.charges.map((c) => `<span class="inline-block px-2 py-0.5 rounded-full text-xs mr-1 ${c.voided ? 'bg-red-100 text-red-700' : 'bg-forest/10 text-forest dark:bg-forest-mint/20 dark:text-forest-pale'}">${c.name} x${c.qty} (Rs. ${c.total}) ${c.voided ? '[VOID]' : ''}</span>`).join('')
+            : '<span class="text-ink-muted">No room orders yet</span>';
+          return `<tr><td class="py-2 pr-4 font-semibold">${s.room}</td><td class="py-2 pr-4">${s.guest}</td><td class="py-2 pr-4">${s.source}</td><td class="py-2 pr-4">${s.id}</td><td class="py-2">${ch}</td></tr>`;
+        }).join('');
+
+        document.getElementById('preview-room').innerHTML = state.stays.map((s) => `<option value="${s.room}">Room ${s.room} — ${s.guest}</option>`).join('');
+
+        document.getElementById('preview-orders').innerHTML = state.orders.length
+          ? state.orders.map((o, i) => `<div class="flex items-center justify-between py-2 border-b border-forest/10"><span><b>${o.id}</b> · Room ${o.room} · ${o.name} x${o.qty} — Rs. ${o.total} (${o.voided ? 'Voided' : 'Synced to Folio'})</span>${o.voided ? '' : `<button data-void="${i}" class="px-3 py-1 rounded bg-red-600 text-white text-xs font-semibold">Void</button>`}</div>`).join('')
+          : '<p class="text-ink-muted">Place a room-service order above to see it sync to the Front Desk folio.</p>';
+
+        document.querySelectorAll('[data-void]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const o = state.orders[Number(btn.dataset.void)];
+            o.voided = true;
+            render();
+          });
+        });
+
+        document.getElementById('preview-approvals').innerHTML = state.approvals.length
+          ? state.approvals.map((a, i) => `<div class="flex items-center justify-between"><span>${a.label}</span><button data-app="${i}" class="px-3 py-1 rounded bg-forest text-white text-xs font-semibold">Approve</button></div>`).join('')
+          : '<p class="text-ink-muted">All approvals cleared.</p>';
+
+        document.querySelectorAll('[data-app]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.approvals.splice(Number(btn.dataset.app), 1);
+            render();
+          });
+        });
+
+        const max = 140;
+        document.getElementById('preview-chart').innerHTML = state.weekly.map((d) => {
+          const rH = Math.round((d.rooms / max) * 140);
+          const fH = Math.round((d.rest / max) * 140);
+          return `<div class="flex-1 flex flex-col items-center justify-end h-full gap-1"><div class="w-full max-w-[44px] flex flex-col-reverse"><div style="height:${rH}px" class="bg-forest-light rounded-b"></div><div style="height:${fH}px" class="bg-amber-500 rounded-t"></div></div><span class="text-xs text-ink-muted">${d.day}</span></div>`;
+        }).join('');
+      }
+
+      document.getElementById('preview-order-btn').addEventListener('click', () => {
+        const room = document.getElementById('preview-room').value;
+        const [name, rate] = document.getElementById('preview-item').value.split('|');
+        const qty = Math.max(1, parseInt(document.getElementById('preview-qty').value || '1', 10));
+        const total = Math.round(Number(rate) * qty * 1.05);
+        const order = { id: `ORD-${state.orders.length + 1}`, room, name, qty, total, voided: false };
+        state.orders.push(order);
+        const stay = state.stays.find((s) => s.room === room);
+        if (stay) stay.charges.push(order);
+        render();
+      });
+
+      document.querySelectorAll('.erp-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.erp-tab').forEach((b) => {
+            b.classList.remove('bg-white', 'text-forest-dark');
+            b.classList.add('bg-white/15', 'text-white');
+          });
+          btn.classList.add('bg-white', 'text-forest-dark');
+          btn.classList.remove('bg-white/15', 'text-white');
+          document.querySelectorAll('.erp-panel').forEach((p) => p.classList.add('hidden'));
+          document.getElementById('panel-' + btn.dataset.tab).classList.remove('hidden');
+        });
+      });
+
+      render();
+    })();
+  </script>
+</BaseLayout>

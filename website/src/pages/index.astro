@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import site from '../data/site.config.json';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (p: string) => `${base}${p}`;
 const featuredRooms = site.rooms.filter((r) => r.featured);
 ---
 
@@ -33,7 +35,7 @@ const featuredRooms = site.rooms.filter((r) => r.featured);
             Book / Enquire
           </a>
           <a
-            href="/restaurant"
+            href={withBase('/restaurant')}
             class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-white/30 hover:border-white/60 text-white font-semibold text-sm transition-colors"
           >
             View Menu
@@ -45,7 +47,7 @@ const featuredRooms = site.rooms.filter((r) => r.featured);
         <div class="rounded-2xl border border-white/15 bg-forest/70 backdrop-blur-sm p-6 sm:p-8 shadow-xl space-y-5">
           <div class="aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-forest-light/60 via-forest to-forest-dark border border-white/10 relative">
             <img
-              src="/images/hero.jpg"
+              src={withBase('/images/hero.jpg')}
               alt={site.property.name}
               class="w-full h-full object-cover"
               loading="eager"

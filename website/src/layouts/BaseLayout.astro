@@ -13,6 +13,8 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (p: string) => (p === '/' ? `${base}/` : `${base}${p}`);
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Hotel",
@@ -30,10 +32,11 @@ const jsonLd = {
   },
 };
 const navLinks = [
-  { label: 'Rooms', href: '/rooms' },
-  { label: 'Restaurant', href: '/restaurant' },
-  { label: 'Gallery', href: '/gallery' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Rooms', href: withBase('/rooms') },
+  { label: 'Restaurant', href: withBase('/restaurant') },
+  { label: 'Gallery', href: withBase('/gallery') },
+  { label: 'ERP Preview', href: withBase('/erp-preview') },
+  { label: 'Contact', href: withBase('/contact') },
 ];
 ---
 
@@ -76,7 +79,7 @@ const navLinks = [
 
     <header class="sticky top-0 z-40 border-b border-forest/10 dark:border-white/10 bg-cream/90 dark:bg-cream-dark/90 backdrop-blur-md">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-        <a href="/" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-forest dark:focus-visible:ring-forest-mint rounded-lg p-1">
+        <a href={withBase('/')} class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-forest dark:focus-visible:ring-forest-mint rounded-lg p-1">
           <span class="w-9 h-9 rounded-full bg-forest dark:bg-forest-light text-cream flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
             {site.property.name.charAt(0)}
           </span>
@@ -121,7 +124,7 @@ const navLinks = [
           </button>
 
           <a
-            href="/portal-login"
+            href={withBase('/portal-login')}
             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-forest hover:bg-forest-light text-white text-sm font-semibold shadow-sm transition-colors"
           >
             Login
@@ -154,7 +157,7 @@ const navLinks = [
           ))
         }
         <a
-          href="/reports"
+          href={withBase('/reports')}
           class="block px-3 py-2 rounded-lg text-base font-medium text-ink-muted dark:text-ink-lightMuted hover:bg-cream-warm dark:hover:bg-cream-darkCard"
         >
           Reports (Portal)
@@ -197,11 +200,12 @@ const navLinks = [
               Explore
             </h3>
             <ul class="space-y-2 text-sm text-ink-muted dark:text-ink-lightMuted">
-              <li><a href="/" class="hover:text-forest dark:hover:text-white">Home</a></li>
-              <li><a href="/rooms" class="hover:text-forest dark:hover:text-white">Rooms &amp; Suites</a></li>
-              <li><a href="/restaurant" class="hover:text-forest dark:hover:text-white">Restaurant &amp; Menu</a></li>
-              <li><a href="/gallery" class="hover:text-forest dark:hover:text-white">Gallery</a></li>
-              <li><a href="/contact" class="hover:text-forest dark:hover:text-white">About &amp; Contact</a></li>
+              <li><a href={withBase('/')} class="hover:text-forest dark:hover:text-white">Home</a></li>
+              <li><a href={withBase('/rooms')} class="hover:text-forest dark:hover:text-white">Rooms &amp; Suites</a></li>
+              <li><a href={withBase('/restaurant')} class="hover:text-forest dark:hover:text-white">Restaurant &amp; Menu</a></li>
+              <li><a href={withBase('/gallery')} class="hover:text-forest dark:hover:text-white">Gallery</a></li>
+              <li><a href={withBase('/erp-preview')} class="hover:text-forest dark:hover:text-white">ERP Module Preview</a></li>
+              <li><a href={withBase('/contact')} class="hover:text-forest dark:hover:text-white">About &amp; Contact</a></li>
             </ul>
           </div>
 
@@ -210,9 +214,9 @@ const navLinks = [
               Portal &amp; Policies
             </h3>
             <ul class="space-y-2 text-sm text-ink-muted dark:text-ink-lightMuted">
-              <li><a href="/portal-login" class="hover:text-forest dark:hover:text-white">Portal Login</a></li>
-              <li><a href="/reports" class="hover:text-forest dark:hover:text-white">Reports (Authorised)</a></li>
-              <li><a href="/privacy" class="hover:text-forest dark:hover:text-white">Privacy Policy &amp; Terms</a></li>
+              <li><a href={withBase('/portal-login')} class="hover:text-forest dark:hover:text-white">Portal Login</a></li>
+              <li><a href={withBase('/reports')} class="hover:text-forest dark:hover:text-white">Reports (Authorised)</a></li>
+              <li><a href={withBase('/privacy')} class="hover:text-forest dark:hover:text-white">Privacy Policy &amp; Terms</a></li>
             </ul>
           </div>
         </div>

@@ -27,6 +27,8 @@ jobs:
           node-version: "20"
       - name: Install and build
         working-directory: website
+        env:
+          ASTRO_BASE: /hotelserenityvilla
         run: |
           npm ci || npm install
           npm run build
